@@ -3,7 +3,7 @@ import { Project } from '../types';
 import weatherImg from '../assets/images/projects/weather.webp';
 import restaurantImg from '../assets/images/projects/restaurant.webp';
 import cinemaImg from '../assets/images/projects/cineverse-inicio.webp';
-import calendarImg from '../assets/images/projects/calendar.webp';
+import calendarImg from '../assets/images/projects/reminder-agenda.webp';
 import organizatorImg from '../assets/images/projects/organizator-agenda.webp';
 import portfolioImg from '../assets/images/projects/imgporfolio.webp';
 
@@ -44,13 +44,11 @@ export const projects: Project[] = [
         id: 'p4',
         number: '04',
         title: 'Reminder Calendar',
-        description: 'Herramienta de planificación diaria con tareas, bloques horarios y prioridades.',
-        stack: ['Angular', 'TypeScript', 'SCSS'],
+        description: 'Planificador instalable en grafito y lima con agenda, calendario semanal y mensual, Pomodoro y estadísticas. Funciona sin conexión tras la primera carga.',
+        stack: ['Angular 17', 'TypeScript', 'SCSS', 'Signals', 'RxJS', 'PWA', 'localStorage'],
         demoUrl: 'https://samuelmeleroweb.github.io/ReminderCalendar/',
         githubUrl: 'https://github.com/samuelmeleroWEB/ReminderCalendar',
-        image: calendarImg,
-        badge: 'Mejorando',
-        badgeType: 'info'
+        image: calendarImg
     },
     {
         id: 'p5',

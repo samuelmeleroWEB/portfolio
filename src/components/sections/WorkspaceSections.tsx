@@ -10,8 +10,6 @@ import type { ProjectScreenshot, Translate, WorkspaceProject } from '../../data/
 import { labDemos } from '../../data/lab';
 import portrait from '../../assets/images/projects/imgprofile.webp';
 import playwrightLogo from '../../assets/images/playwright.svg';
-import calendarGallery from '../../assets/images/projects/calendar-gallery.webp';
-import calendarGallerySmall from '../../assets/images/projects/calendar-gallery-640.webp';
 import portfolioGallery from '../../assets/images/projects/imgporfolio-gallery.webp';
 import portfolioGallerySmall from '../../assets/images/projects/imgporfolio-gallery-640.webp';
 import restaurantGallery from '../../assets/images/projects/restaurant-gallery.webp';
@@ -82,22 +80,20 @@ export function Hero({ tr }: { tr: Translate }) {
 }
 
 const galleryImages: Record<string, readonly [string, string]> = {
-  p4: [calendarGallery, calendarGallerySmall],
   p1: [weatherGallery, weatherGallerySmall],
   p2: [restaurantGallery, restaurantGallerySmall],
   p6: [portfolioGallery, portfolioGallerySmall],
 };
 
 const galleryAlternates: Record<string, readonly [string, string]> = {
-  p4: ['Resumen de actividad y productividad', 'Activity and productivity overview'],
   p1: ['Previsión de Madrid en un día soleado', 'Madrid forecast on a sunny day'],
 };
 
 function projectSlides(project: WorkspaceProject, tr: Translate): [GallerySlide, ...GallerySlide[]] {
-  const localize = ({ images, thumbnails, cardImage, width, height, caption, video }: ProjectScreenshot): GallerySlide => {
+  const localize = ({ images, thumbnails, cardImage, placeholder, width, height, caption, video }: ProjectScreenshot): GallerySlide => {
     const src = tr(...images);
     return {
-      src, width, height, video, cardImage, alt: tr(...caption),
+      src, width, height, video, cardImage, placeholder, alt: tr(...caption),
       srcSet: thumbnails && `${tr(...thumbnails)} 640w, ${src} ${width}w`,
     };
   };

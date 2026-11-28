@@ -69,7 +69,7 @@
       },
       "p4": {
         "title": "Reminder Calendar",
-        "desc": "Daily planning tool with tasks, time blocks, and priorities."
+        "desc": "Installable planner in graphite and lime with a daily agenda, weekly and monthly calendars, a Pomodoro timer, and activity statistics. Works offline after the first load."
       },
       "p5": {
         "title": "Day Organizer",

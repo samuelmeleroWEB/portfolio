@@ -11,7 +11,22 @@ import cineverseCart from '../assets/images/projects/cineverse-carrito.webp';
 import cineverseAdmin from '../assets/images/projects/cineverse-admin.webp';
 import cineverseMobile from '../assets/images/projects/cineverse-movil.webp';
 import cineverseMobileCard from '../assets/images/projects/cineverse-movil-card.webp';
-import calendarSmall from '../assets/images/projects/calendar-640.webp';
+import reminderAgenda from '../assets/images/projects/reminder-agenda.webp';
+import reminderAgendaSmall from '../assets/images/projects/reminder-agenda-640.webp';
+import reminderAgendaPlaceholder from '../assets/images/projects/reminder-agenda-preview.webp';
+import reminderMonth from '../assets/images/projects/reminder-calendario-mensual.webp';
+import reminderMonthPlaceholder from '../assets/images/projects/reminder-calendario-mensual-preview.webp';
+import reminderWeek from '../assets/images/projects/reminder-calendario-semanal.webp';
+import reminderWeekPlaceholder from '../assets/images/projects/reminder-calendario-semanal-preview.webp';
+import reminderFocus from '../assets/images/projects/reminder-enfoque.webp';
+import reminderFocusPlaceholder from '../assets/images/projects/reminder-enfoque-preview.webp';
+import reminderStats from '../assets/images/projects/reminder-estadisticas.webp';
+import reminderStatsPlaceholder from '../assets/images/projects/reminder-estadisticas-preview.webp';
+import reminderTask from '../assets/images/projects/reminder-nueva-tarea.webp';
+import reminderTaskPlaceholder from '../assets/images/projects/reminder-nueva-tarea-preview.webp';
+import reminderMobile from '../assets/images/projects/reminder-enfoque-movil.webp';
+import reminderMobileCard from '../assets/images/projects/reminder-enfoque-movil-card.webp';
+import reminderMobilePlaceholder from '../assets/images/projects/reminder-enfoque-movil-preview.webp';
 import organizatorAgenda from '../assets/images/projects/organizator-agenda.webp';
 import organizatorSmall from '../assets/images/projects/organizator-agenda-640.webp';
 import organizatorTasks from '../assets/images/projects/organizator-tareas.webp';
@@ -38,7 +53,7 @@ export type Translate = (es: string, en: string) => string;
 type Copy = readonly [string, string];
 type ArchitectureNode = { name: string | Copy; detail: Copy };
 export type ProjectVideo = { src: string; type: 'video/webm' | 'video/mp4' };
-export type ProjectScreenshot = { images: Copy; thumbnails?: Copy; cardImage?: string; caption: Copy; width: number; height: number; video?: ProjectVideo };
+export type ProjectScreenshot = { images: Copy; thumbnails?: Copy; cardImage?: string; placeholder?: string; caption: Copy; width: number; height: number; video?: ProjectVideo };
 type ProjectGallery = [ProjectScreenshot, ...ProjectScreenshot[]];
 const cineverseGallery: ProjectGallery = [
   { images: [cineverseCover, cineverseCover], thumbnails: [cineverseSmall, cineverseSmall], caption: ['Inicio con el estreno destacado y la cartelera del día', 'Home with a featured release and today’s screenings'], width: 1440, height: 1000 },
@@ -56,6 +71,15 @@ const organizatorGallery: ProjectGallery = [
   { images: [organizatorMobile, organizatorMobile], cardImage: organizatorMobileCard, caption: ['Cronología con tareas, descanso y reunión a 320 px', 'Timeline with tasks, a break, and a meeting at 320 px'], width: 320, height: 1212 },
   { images: [organizatorLoading, organizatorLoading], cardImage: organizatorLoadingCard, caption: ['Skeleton de carga con la estructura de la agenda a 375 px', 'Loading skeleton that follows the agenda layout at 375 px'], width: 375, height: 1168 },
   { images: [organizatorInitial, organizatorInitial], thumbnails: [organizatorInitialSmall, organizatorInitialSmall], caption: ['Estado inicial con la configuración y la agenda vacía', 'Initial state with settings and an empty agenda'], width: 1280, height: 1016 },
+];
+const reminderGallery: ProjectGallery = [
+  { images: [reminderAgenda, reminderAgenda], thumbnails: [reminderAgendaSmall, reminderAgendaSmall], placeholder: reminderAgendaPlaceholder, caption: ['Agenda diaria con tareas y progreso del día', 'Daily agenda with tasks and progress'], width: 1440, height: 1040 },
+  { images: [reminderMonth, reminderMonth], placeholder: reminderMonthPlaceholder, caption: ['Calendario mensual con las tareas del día seleccionado', 'Monthly calendar with tasks for the selected day'], width: 1440, height: 1040 },
+  { images: [reminderWeek, reminderWeek], placeholder: reminderWeekPlaceholder, caption: ['Calendario semanal con tareas por día y hora', 'Weekly calendar with tasks organized by day and time'], width: 1440, height: 1040 },
+  { images: [reminderFocus, reminderFocus], placeholder: reminderFocusPlaceholder, caption: ['Temporizador Pomodoro con descansos y actividad del día', 'Pomodoro timer with breaks and daily activity'], width: 1440, height: 1040 },
+  { images: [reminderStats, reminderStats], placeholder: reminderStatsPlaceholder, caption: ['Estadísticas de tareas, concentración y productividad semanal', 'Task, focus, and weekly productivity statistics'], width: 1440, height: 1040 },
+  { images: [reminderTask, reminderTask], placeholder: reminderTaskPlaceholder, caption: ['Formulario de nueva tarea con fecha, hora, duración y prioridad', 'New task form with date, time, duration, and priority'], width: 1440, height: 1040 },
+  { images: [reminderMobile, reminderMobile], cardImage: reminderMobileCard, placeholder: reminderMobilePlaceholder, caption: ['Temporizador Pomodoro y navegación en móvil', 'Pomodoro timer and navigation on mobile'], width: 375, height: 940 },
 ];
 const agentflowTrace: ProjectScreenshot = {
   images: [agentflowTraceEs, agentflowTraceEn],
@@ -96,11 +120,21 @@ const projectFacts: Record<string, { title: Copy; problem: Copy; features: Copy[
   },
   p4: {
     title: ['Reminder Calendar', 'Reminder Calendar'],
-    problem: ['Organizar la jornada a partir de las tareas pendientes, sus prioridades y el tiempo disponible.', 'Plan the day around pending tasks, priorities and available time.'],
-    features: [['Tareas, bloques horarios y prioridades.', 'Tasks, time blocks and priorities.'], ['Planificación automatizada según disponibilidad.', 'Automated planning based on availability.']],
+    problem: [
+      'Planificador instalable en grafito y lima con agenda, calendario semanal y mensual, Pomodoro y estadísticas. Funciona sin conexión tras la primera carga.',
+      'Installable planner in graphite and lime with a daily agenda, weekly and monthly calendars, a Pomodoro timer, and activity statistics. Works offline after the first load.',
+    ],
+    features: [
+      ['Crea y edita tareas con hora, duración y prioridad. Consulta el progreso diario y la semana en una línea de tiempo.', 'Create and edit tasks with a time, duration, and priority. Check daily progress and see the week on a timeline.'],
+      ['Alterna sesiones Pomodoro con pausas cortas y largas. Consulta estadísticas calculadas a partir de tus tareas y sesiones de concentración.', 'Alternate Pomodoro sessions with short and long breaks. View statistics based on your tasks and focus sessions.'],
+      ['La PWA permite trabajar sin conexión tras la primera carga. Las tareas y el progreso de Pomodoro se guardan en el navegador.', 'The PWA works offline after the first load. Tasks and Pomodoro progress are saved in the browser.'],
+      ['Para recibir recordatorios, mantén la aplicación abierta y permite las notificaciones del navegador.', 'To receive reminders, keep the app open and allow browser notifications.'],
+    ],
+    gallery: reminderGallery,
     architecture: [
-      { name: 'Angular · TypeScript', detail: ['Interfaz de tareas, horarios y prioridades.', 'Interface for tasks, schedules and priorities.'] },
-      { name: ['Planificación', 'Scheduling'], detail: ['Lógica de generación de tareas según la disponibilidad del usuario.', 'Task generation logic based on user availability.'] },
+      { name: 'Angular 17 · TypeScript · SCSS', detail: ['Componentes standalone e interfaz adaptable a móvil y escritorio.', 'Standalone components and a responsive interface for mobile and desktop.'] },
+      { name: 'Signals · RxJS', detail: ['Las vistas convierten el flujo de tareas de RxJS en Signals para actualizar la agenda, el calendario y las estadísticas.', 'Views convert the RxJS task stream into Signals to update the agenda, calendar, and statistics.'] },
+      { name: 'PWA · localStorage', detail: ['Un service worker almacena los recursos para acceder sin conexión. localStorage guarda los datos en el navegador.', 'A service worker caches assets for offline access. localStorage saves data in the browser.'] },
     ],
   },
   p1: {
@@ -127,7 +161,7 @@ const projectFacts: Record<string, { title: Copy; problem: Copy; features: Copy[
 const previews = {
   p3: [cineverseSmall, 1440, 1000],
   p5: [organizatorSmall, 1440, 1143],
-  p4: [calendarSmall, 1440, 769],
+  p4: [reminderAgendaSmall, 1440, 1040],
   p1: [weatherSmall, 1440, 736],
   p2: [restaurantSmall, 1440, 960],
   p6: [portfolioSmall, 1440, 870],
@@ -219,7 +253,7 @@ export const relations: [keyof typeof groups, keyof typeof groups][] = [
 
 const skillNotes: Record<string, Copy> = {
   React: ['Interfaces basadas en componentes y hooks.', 'Component-based interfaces and hooks.'],
-  Angular: ['Aplicaciones web con RxJS y Signals.', 'Web applications using RxJS and Signals.'],
+  Angular: ['Aplicaciones web con Angular 17, RxJS y Signals.', 'Web applications using Angular 17, RxJS, and Signals.'],
   JavaScript: ['Lógica de interfaz, DOM y código asíncrono.', 'Interface logic, the DOM and asynchronous code.'],
   TypeScript: ['Interfaces y tipado estático para JavaScript.', 'Interfaces and static typing for JavaScript.'],
   'Next.js': ['Framework de React con App Router y renderizado en servidor.', 'React framework with the App Router and server rendering.'],
@@ -250,12 +284,17 @@ export const technologies: Technology[] = [
     group: ['MongoDB', 'MySQL'].includes(name) ? 'data' : category === 'Frontend' ? 'frontend' : category === 'Backend' ? 'backend' : 'tools',
     level: 'acquired',
     detail: skillNotes[name],
+    projectIds: name === 'Angular' ? ['p4'] : undefined,
   })),
   { name: 'Express', group: 'backend', level: 'acquired', detail: ['Framework de Node.js para construir APIs.', 'Node.js framework for building APIs.'], projectIds: ['p3'] },
   { name: 'API REST', group: 'backend', level: 'acquired', detail: ['Comunicación HTTP entre aplicaciones y servicios.', 'HTTP communication between applications and services.'], projectIds: ['p3', 'p1'] },
   { name: 'Java', group: 'backend', level: 'basic', detail: ['Fundamentos del lenguaje.', 'Language fundamentals.'] },
   { name: 'React Flow', group: 'frontend', level: 'acquired', detail: ['Editor visual de flujos con nodos y conexiones.', 'Visual workflow editor with nodes and edges.'] },
   { name: 'Vite', group: 'frontend', level: 'acquired', detail: ['Servidor de desarrollo y compilación del frontend.', 'Development server and frontend builds.'] },
+  { name: 'Signals', group: 'frontend', level: 'acquired', detail: ['Estado reactivo de Angular y valores derivados.', 'Reactive Angular state and derived values.'] },
+  { name: 'RxJS', group: 'frontend', level: 'acquired', detail: ['Flujos observables para eventos y procesos asíncronos.', 'Observable streams for events and asynchronous processes.'] },
+  { name: 'PWA', group: 'frontend', level: 'acquired', detail: ['Aplicaciones instalables con acceso sin conexión mediante service workers.', 'Installable apps with offline access through service workers.'] },
+  { name: 'localStorage', group: 'frontend', level: 'acquired', detail: ['Persistencia de datos entre sesiones en el navegador.', 'Browser data persistence across sessions.'] },
   { name: 'Python', group: 'backend', level: 'acquired', detail: ['Servicios y lógica de ejecución de flujos.', 'Services and workflow execution logic.'] },
   { name: 'FastAPI', group: 'backend', level: 'acquired', detail: ['API HTTP del backend de AgentFlow AI.', 'HTTP API for the AgentFlow AI backend.'] },
   { name: 'SQLAlchemy', group: 'data', level: 'acquired', detail: ['Modelos ORM y acceso a bases de datos relacionales.', 'ORM models and relational database access.'] },

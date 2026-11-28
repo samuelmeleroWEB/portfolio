@@ -212,6 +212,11 @@ kbd { font: inherit; }
   pointer-events: none;
 }
 .gallery-image img { object-position: center top; }
+.gallery-image .gallery-placeholder {
+  background-size: cover;
+  filter: blur(4px);
+  transform: scale(1.035);
+}
 .gallery-expand {
   position: absolute;
   inset: .5rem .5rem auto auto;

@@ -9,6 +9,7 @@ export type GallerySlide = {
   src: string;
   srcSet?: string;
   cardImage?: string;
+  placeholder?: string;
   width: number;
   height: number;
   alt: string;
@@ -149,6 +150,8 @@ export function ProjectMedia({ slides, sizes, title, tr }: {
           if (event.detail === 0 || !handledTouch.current) openViewer(event.currentTarget);
         }}>
         <span className="gallery-image">
+          {slide.placeholder && <span className="gallery-placeholder" aria-hidden="true"
+            style={{ backgroundImage: `url("${slide.placeholder}")` }} />}
           {image(false)}
           {hoverVideo && slide.video && <HoverVideo video={slide.video} />}
         </span>
