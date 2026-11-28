@@ -72,8 +72,8 @@
         "desc": "Installable planner in graphite and lime with a daily agenda, weekly and monthly calendars, a Pomodoro timer, and activity statistics. Works offline after the first load."
       },
       "p5": {
-        "title": "Day Organizer",
-        "desc": "Personal organization app with categories, reminders, and weekly view."
+        "title": "Organizator",
+        "desc": "A daily planner that validates schedules, detects conflicts, and builds an agenda with GroqCloud or a local fallback. Tasks that could not be scheduled remain visible as pending."
       },
       "p6": {
         "title": "Personal Portfolio",

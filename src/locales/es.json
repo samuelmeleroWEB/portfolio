@@ -72,8 +72,8 @@
         "desc": "Planificador instalable en grafito y lima con agenda, calendario semanal y mensual, Pomodoro y estadísticas. Funciona sin conexión tras la primera carga."
       },
       "p5": {
-        "title": "Organizador de Día",
-        "desc": "App de organización personal con categorías, recordatorios y vista semanal."
+        "title": "Organizator",
+        "desc": "Planificador diario que valida horarios, detecta conflictos y genera la agenda con GroqCloud o con un sistema local de respaldo. Mantiene visibles las tareas pendientes que quedan sin asignar."
       },
       "p6": {
         "title": "Portfolio Personal",
