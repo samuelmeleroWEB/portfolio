@@ -1,6 +1,6 @@
 import { Project } from '../types';
 
-import weatherImg from '../assets/images/projects/weather.webp';
+import weatherImg from '../assets/images/projects/titanium-dashboard-es-960.webp';
 import restaurantImg from '../assets/images/projects/restaurant.webp';
 import cinemaImg from '../assets/images/projects/cineverse-inicio.webp';
 import calendarImg from '../assets/images/projects/reminder-agenda.webp';
@@ -11,9 +11,9 @@ export const projects: Project[] = [
     {
         id: 'p1',
         number: '01',
-        title: 'Weather App',
-        description: 'Aplicación del tiempo con geolocalización y previsión de 7 días.',
-        stack: ['React', 'TypeScript', 'API REST'],
+        title: 'Weather Mood Titanium',
+        description: 'Dashboard meteorológico con diseño Titanium Bento Grid, previsiones interactivas y calidad del aire. Consulta tu ubicación, guarda favoritos y recupera búsquedas recientes.',
+        stack: ['React 19', 'TypeScript', 'Vite', 'Tailwind CSS 4', 'Framer Motion', 'Recharts', 'Lucide', 'Open-Meteo'],
         demoUrl: 'https://weatherappui.vercel.app/',
         githubUrl: 'https://github.com/samuelmeleroWEB/weather-app',
         image: weatherImg

@@ -1,6 +1,24 @@
 import { projects } from './projects';
 import { skills } from './skills';
-import weatherSmall from '../assets/images/projects/weather-640.webp';
+import weatherDashboardEs from '../assets/images/projects/titanium-dashboard-es-full.webp';
+import weatherDashboardEn from '../assets/images/projects/titanium-dashboard-en-full.webp';
+import weatherDashboardCardEs from '../assets/images/projects/titanium-dashboard-es-960.webp';
+import weatherDashboardCardEn from '../assets/images/projects/titanium-dashboard-en-960.webp';
+import weatherDashboardSmallEs from '../assets/images/projects/titanium-dashboard-es-480.webp';
+import weatherDashboardSmallEn from '../assets/images/projects/titanium-dashboard-en-480.webp';
+import weatherDashboardSkeleton from '../assets/images/projects/titanium-dashboard-es-skeleton.webp';
+import weatherForecast from '../assets/images/projects/titanium-forecast-full.webp';
+import weatherForecastCard from '../assets/images/projects/titanium-forecast-960.webp';
+import weatherForecastSmall from '../assets/images/projects/titanium-forecast-480.webp';
+import weatherForecastSkeleton from '../assets/images/projects/titanium-forecast-skeleton.webp';
+import weatherMetrics from '../assets/images/projects/titanium-metrics-full.webp';
+import weatherMetricsCard from '../assets/images/projects/titanium-metrics-960.webp';
+import weatherMetricsSmall from '../assets/images/projects/titanium-metrics-480.webp';
+import weatherMetricsSkeleton from '../assets/images/projects/titanium-metrics-skeleton.webp';
+import weatherMobile from '../assets/images/projects/titanium-mobile-full.webp';
+import weatherMobileCard from '../assets/images/projects/titanium-mobile-960.webp';
+import weatherMobileSmall from '../assets/images/projects/titanium-mobile-480.webp';
+import weatherMobileSkeleton from '../assets/images/projects/titanium-mobile-skeleton.webp';
 import restaurantSmall from '../assets/images/projects/restaurant-640.webp';
 import cineverseCover from '../assets/images/projects/cineverse-inicio.webp';
 import cineverseSmall from '../assets/images/projects/cineverse-inicio-640.webp';
@@ -53,8 +71,48 @@ export type Translate = (es: string, en: string) => string;
 type Copy = readonly [string, string];
 type ArchitectureNode = { name: string | Copy; detail: Copy };
 export type ProjectVideo = { src: string; type: 'video/webm' | 'video/mp4' };
-export type ProjectScreenshot = { images: Copy; thumbnails?: Copy; cardImage?: string; placeholder?: string; caption: Copy; width: number; height: number; video?: ProjectVideo };
+export type ProjectScreenshot = {
+  images: Copy;
+  thumbnails?: Copy;
+  cardImage?: string;
+  card?: { images: Copy; thumbnails: Copy };
+  placeholder?: string;
+  caption: Copy;
+  width: number;
+  height: number;
+  video?: ProjectVideo;
+};
 type ProjectGallery = [ProjectScreenshot, ...ProjectScreenshot[]];
+const weatherGallery: ProjectGallery = [
+  {
+    images: [weatherDashboardEs, weatherDashboardEn],
+    card: { images: [weatherDashboardCardEs, weatherDashboardCardEn], thumbnails: [weatherDashboardSmallEs, weatherDashboardSmallEn] },
+    placeholder: weatherDashboardSkeleton,
+    caption: ['Dashboard Titanium Bento Grid con el tiempo actual en Madrid', 'Titanium Bento Grid dashboard with current conditions in Madrid'],
+    width: 1440, height: 1371,
+  },
+  {
+    images: [weatherForecast, weatherForecast],
+    card: { images: [weatherForecastCard, weatherForecastCard], thumbnails: [weatherForecastSmall, weatherForecastSmall] },
+    placeholder: weatherForecastSkeleton,
+    caption: ['Previsión por horas, tendencia térmica y próximos siete días', 'Hourly forecast, temperature trend, and the next seven days'],
+    width: 1024, height: 1371,
+  },
+  {
+    images: [weatherMetrics, weatherMetrics],
+    card: { images: [weatherMetricsCard, weatherMetricsCard], thumbnails: [weatherMetricsSmall, weatherMetricsSmall] },
+    placeholder: weatherMetricsSkeleton,
+    caption: ['Dashboard panorámico con métricas meteorológicas y calidad del aire (US AQI)', 'Widescreen dashboard with weather metrics and air quality (US AQI)'],
+    width: 1920, height: 1371,
+  },
+  {
+    images: [weatherMobile, weatherMobile],
+    card: { images: [weatherMobileCard, weatherMobileCard], thumbnails: [weatherMobileSmall, weatherMobileSmall] },
+    placeholder: weatherMobileSkeleton,
+    caption: ['Dashboard completo en móvil a 375 px', 'Full mobile dashboard at 375 px'],
+    width: 375, height: 2225,
+  },
+];
 const cineverseGallery: ProjectGallery = [
   { images: [cineverseCover, cineverseCover], thumbnails: [cineverseSmall, cineverseSmall], caption: ['Inicio con el estreno destacado y la cartelera del día', 'Home with a featured release and today’s screenings'], width: 1440, height: 1000 },
   { images: [cineverseBillboard, cineverseBillboard], caption: ['Cartelera con buscador y selector de fecha', 'Now showing with search and a date picker'], width: 1440, height: 1000 },
@@ -141,12 +199,22 @@ const projectFacts: Record<string, { title: Copy; problem: Copy; features: Copy[
     ],
   },
   p1: {
-    title: ['Weather App', 'Weather App'],
-    problem: ['Consultar el tiempo local y la previsión de la semana en una sola interfaz.', 'Check local weather and the weekly forecast in one interface.'],
-    features: [['Geolocalización y previsión de siete días.', 'Geolocation and seven-day forecast.'], ['Datos meteorológicos de APIs externas.', 'Weather data from external APIs.']],
+    title: ['Weather Mood Titanium', 'Weather Mood Titanium'],
+    problem: [
+      'Dashboard meteorológico con diseño Titanium Bento Grid, previsiones interactivas y calidad del aire. Consulta tu ubicación, guarda favoritos y recupera búsquedas recientes.',
+      'Weather dashboard with a Titanium Bento Grid layout, interactive forecasts, and air quality. Check local conditions, save favorites, and revisit recent searches.',
+    ],
+    features: [
+      ['Selecciona un día de la previsión de siete días para explorar su evolución horaria y actualizar las métricas del dashboard.', 'Select a day in the seven-day forecast to explore hourly conditions and update the dashboard metrics.'],
+      ['Consulta humedad, viento, sensación térmica, presión, visibilidad, índice UV y calidad del aire en la escala US AQI.', 'View humidity, wind, feels-like temperature, pressure, visibility, UV index, and air quality on the US AQI scale.'],
+      ['Busca ciudades o usa la geolocalización del navegador. Los favoritos y el historial de búsquedas se guardan en el dispositivo.', 'Search for cities or use browser geolocation. Favorites and search history are saved on the device.'],
+    ],
+    gallery: weatherGallery,
     architecture: [
-      { name: 'React · TypeScript', detail: ['Interfaz responsive que muestra los datos de la previsión.', 'Responsive interface that renders forecast data.'] },
-      { name: 'API REST', detail: ['Consulta de datos meteorológicos en servicios externos.', 'Weather data is fetched from external services.'] },
+      { name: 'React 19 · TypeScript · Vite', detail: ['Componentes tipados, estado de la previsión y persistencia local de favoritos e historial.', 'Typed components, forecast state, and browser storage for favorites and search history.'] },
+      { name: 'Tailwind CSS 4 · Framer Motion · Recharts · Lucide', detail: ['Cuadrícula Titanium Bento Grid adaptable, transiciones, gráficos de temperatura e iconos.', 'Responsive Titanium Bento Grid layout, transitions, temperature charts, and icons.'] },
+      { name: 'Open-Meteo · CAMS · GeoNames', detail: ['Open-Meteo sirve la previsión, la calidad del aire basada en CAMS y la búsqueda de ciudades basada en GeoNames.', 'Open-Meteo serves forecasts, CAMS-based air quality, and GeoNames-powered city search.'] },
+      { name: 'BigDataCloud', detail: ['Geocodificación inversa para obtener el nombre de la ubicación cuando el navegador comparte las coordenadas.', 'Reverse geocoding resolves the location name when the browser shares coordinates.'] },
     ],
   },
   p2: {
@@ -165,7 +233,6 @@ const previews = {
   p3: [cineverseSmall, 1440, 1000],
   p5: [organizatorSmall, 1440, 1143],
   p4: [reminderAgendaSmall, 1440, 1040],
-  p1: [weatherSmall, 1440, 736],
   p2: [restaurantSmall, 1440, 960],
   p6: [portfolioSmall, 1440, 870],
 } as const;
@@ -174,12 +241,12 @@ const projectOrder = ['p3', 'p5', 'p4', 'p1', 'p2', 'p6'] as const;
 
 const otherProjects = projectOrder.map((id, index) => {
   const project = projects.find((item) => item.id === id)!;
-  const [small, width, height] = previews[id];
+  const preview = id === 'p1' ? undefined : previews[id];
   return {
     ...project,
     ...projectFacts[id],
     number: String(index + 1).padStart(2, '0'),
-    preview: { src: project.image, srcSet: `${small} 640w, ${project.image} ${width}w`, width, height },
+    preview: preview && { src: project.image, srcSet: `${preview[0]} 640w, ${project.image} ${preview[1]}w`, width: preview[1], height: preview[2] },
   };
 });
 export type WorkspaceProject = Omit<(typeof otherProjects)[number], 'description' | 'preview'> & {
@@ -287,13 +354,18 @@ export const technologies: Technology[] = [
     group: ['MongoDB', 'MySQL'].includes(name) ? 'data' : category === 'Frontend' ? 'frontend' : category === 'Backend' ? 'backend' : 'tools',
     level: 'acquired',
     detail: skillNotes[name],
-    projectIds: name === 'Angular' ? ['p4'] : undefined,
+    projectIds: name === 'Angular' ? ['p4'] : ['React', 'Tailwind CSS'].includes(name) ? ['p1'] : undefined,
   })),
   { name: 'Express', group: 'backend', level: 'acquired', detail: ['Framework de Node.js para construir APIs.', 'Node.js framework for building APIs.'], projectIds: ['p3'] },
   { name: 'API REST', group: 'backend', level: 'acquired', detail: ['Comunicación HTTP entre aplicaciones y servicios.', 'HTTP communication between applications and services.'], projectIds: ['p3', 'p1'] },
   { name: 'Java', group: 'backend', level: 'basic', detail: ['Fundamentos del lenguaje.', 'Language fundamentals.'] },
   { name: 'React Flow', group: 'frontend', level: 'acquired', detail: ['Editor visual de flujos con nodos y conexiones.', 'Visual workflow editor with nodes and edges.'] },
   { name: 'Vite', group: 'frontend', level: 'acquired', detail: ['Servidor de desarrollo y compilación del frontend.', 'Development server and frontend builds.'] },
+  { name: 'Framer Motion', group: 'frontend', level: 'acquired', detail: ['Transiciones entre los estados del dashboard.', 'Transitions between dashboard states.'], projectIds: ['p1'] },
+  { name: 'Recharts', group: 'frontend', level: 'acquired', detail: ['Gráficos interactivos para la evolución de la temperatura.', 'Interactive charts for temperature trends.'] },
+  { name: 'Lucide', group: 'frontend', level: 'acquired', detail: ['Iconos de la interfaz y de las condiciones meteorológicas.', 'Icons for the interface and weather conditions.'] },
+  { name: 'Open-Meteo', group: 'backend', level: 'acquired', detail: ['Previsión meteorológica, búsqueda de ciudades con GeoNames y datos de calidad del aire de CAMS.', 'Weather forecasts, GeoNames city search, and CAMS air quality data.'] },
+  { name: 'BigDataCloud', group: 'backend', level: 'acquired', detail: ['Geocodificación inversa a partir de las coordenadas del navegador.', 'Reverse geocoding using browser coordinates.'], projectIds: ['p1'] },
   { name: 'Signals', group: 'frontend', level: 'acquired', detail: ['Estado reactivo de Angular y valores derivados.', 'Reactive Angular state and derived values.'] },
   { name: 'RxJS', group: 'frontend', level: 'acquired', detail: ['Flujos observables para eventos y procesos asíncronos.', 'Observable streams for events and asynchronous processes.'] },
   { name: 'PWA', group: 'frontend', level: 'acquired', detail: ['Aplicaciones instalables con acceso sin conexión mediante service workers.', 'Installable apps with offline access through service workers.'] },

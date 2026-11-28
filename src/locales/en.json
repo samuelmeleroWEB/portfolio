@@ -56,8 +56,8 @@
     },
     "list": {
       "p1": {
-        "title": "Weather App",
-        "desc": "Weather application with geolocation and 7-day forecast."
+        "title": "Weather Mood Titanium",
+        "desc": "Weather dashboard with a Titanium Bento Grid layout, interactive forecasts, and air quality. Check local conditions, save favorites, and revisit recent searches."
       },
       "p2": {
         "title": "Restaurant Manager",

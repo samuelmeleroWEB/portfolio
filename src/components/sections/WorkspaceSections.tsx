@@ -14,8 +14,6 @@ import portfolioGallery from '../../assets/images/projects/imgporfolio-gallery.w
 import portfolioGallerySmall from '../../assets/images/projects/imgporfolio-gallery-640.webp';
 import restaurantGallery from '../../assets/images/projects/restaurant-gallery.webp';
 import restaurantGallerySmall from '../../assets/images/projects/restaurant-gallery-640.webp';
-import weatherGallery from '../../assets/images/projects/weather-gallery.webp';
-import weatherGallerySmall from '../../assets/images/projects/weather-gallery-640.webp';
 import { ContactForm } from './WorkspaceContact';
 import { ProjectMedia } from '../ui/ProjectMedia';
 import type { GallerySlide } from '../ui/ProjectMedia';
@@ -80,23 +78,23 @@ export function Hero({ tr }: { tr: Translate }) {
 }
 
 const galleryImages: Record<string, readonly [string, string]> = {
-  p1: [weatherGallery, weatherGallerySmall],
   p2: [restaurantGallery, restaurantGallerySmall],
   p6: [portfolioGallery, portfolioGallerySmall],
 };
 
-const galleryAlternates: Record<string, readonly [string, string]> = {
-  p1: ['Previsión de Madrid en un día soleado', 'Madrid forecast on a sunny day'],
-};
+function localizeScreenshot({ images, thumbnails, cardImage, card, placeholder, width, height, caption, video }: ProjectScreenshot, tr: Translate): GallerySlide {
+  const src = tr(...images);
+  const responsiveCard = card && tr(...card.images);
+  return {
+    src, width, height, video, placeholder, alt: tr(...caption),
+    cardImage: responsiveCard ?? cardImage,
+    srcSet: card ? `${tr(...card.thumbnails)} 480w, ${responsiveCard} 960w`
+      : thumbnails && `${tr(...thumbnails)} 640w, ${src} ${width}w`,
+  };
+}
 
 function projectSlides(project: WorkspaceProject, tr: Translate): [GallerySlide, ...GallerySlide[]] {
-  const localize = ({ images, thumbnails, cardImage, placeholder, width, height, caption, video }: ProjectScreenshot): GallerySlide => {
-    const src = tr(...images);
-    return {
-      src, width, height, video, cardImage, placeholder, alt: tr(...caption),
-      srcSet: thumbnails && `${tr(...thumbnails)} 640w, ${src} ${width}w`,
-    };
-  };
+  const localize = (screenshot: ProjectScreenshot) => localizeScreenshot(screenshot, tr);
 
   if (project.gallery) {
     const [cover, ...screenshots] = project.gallery;
@@ -110,16 +108,11 @@ function projectSlides(project: WorkspaceProject, tr: Translate): [GallerySlide,
   }
 
   const [src, small] = galleryImages[project.id];
-  const slides: [GallerySlide, ...GallerySlide[]] = [{
+  return [{
     src, srcSet: `${small} 640w, ${src} 1920w`, width: 1920, height: 1080,
     video: project.galleryVideo,
     alt: tr('Vista de ', 'Preview of ') + tr(...project.title),
   }];
-  const alternate = galleryAlternates[project.id];
-  if (alternate && project.preview?.src) {
-    slides.push({ ...project.preview, src: project.preview.src, alt: tr(...alternate) });
-  }
-  return slides;
 }
 
 export function ProjectGallery({ tr, open }: { tr: Translate; open: (project: WorkspaceProject) => void }) {
@@ -184,6 +177,8 @@ export function ProjectDetail({ project, tr }: { project: WorkspaceProject; tr: 
   const id = useId();
   const node = project.architecture?.[active];
   const featured = project.featured;
+  const cover = project.gallery?.[0];
+  const preview = cover?.card ? localizeScreenshot(cover, tr) : undefined;
 
   return <article className="project-detail">
     <dl className="detail-meta">
@@ -200,7 +195,9 @@ export function ProjectDetail({ project, tr }: { project: WorkspaceProject; tr: 
     {featured ? <figure className="detail-screen">
       <img src={tr(...featured.cover.images)} width={featured.cover.width} height={featured.cover.height} alt={tr(...featured.cover.caption)} decoding="async" />
     </figure> : <figure className="detail-screen">
-      <img {...project.preview} sizes="(min-width: 850px) 780px, 90vw" alt={tr('Vista de ', 'Preview of ') + tr(...project.title)} decoding="async" />
+      {preview ? <img src={preview.cardImage} srcSet={preview.srcSet} width={960} height={540}
+        sizes="(min-width: 850px) 780px, 90vw" alt={preview.alt} decoding="async" />
+        : <img {...project.preview} sizes="(min-width: 850px) 780px, 90vw" alt={tr('Vista de ', 'Preview of ') + tr(...project.title)} decoding="async" />}
       <figcaption>{tr(...project.title)}</figcaption>
     </figure>}
     <h3>{featured ? tr('Descripción', 'Overview') : tr('Problema', 'Problem')}</h3><p>{tr(...project.problem)}</p>
