@@ -88,7 +88,7 @@ const weatherGallery: ProjectGallery = [
     images: [weatherDashboardEs, weatherDashboardEn],
     card: { images: [weatherDashboardCardEs, weatherDashboardCardEn], thumbnails: [weatherDashboardSmallEs, weatherDashboardSmallEn] },
     placeholder: weatherDashboardSkeleton,
-    caption: ['Dashboard Titanium Bento Grid con el tiempo actual en Madrid', 'Titanium Bento Grid dashboard with current conditions in Madrid'],
+    caption: ['Tiempo actual en Madrid', 'Current conditions in Madrid'],
     width: 1440, height: 1371,
   },
   {
@@ -199,10 +199,10 @@ const projectFacts: Record<string, { title: Copy; problem: Copy; features: Copy[
     ],
   },
   p1: {
-    title: ['Weather Mood Titanium', 'Weather Mood Titanium'],
+    title: ['Weather Mood', 'Weather Mood'],
     problem: [
-      'Dashboard meteorológico con diseño Titanium Bento Grid, previsiones interactivas y calidad del aire. Consulta tu ubicación, guarda favoritos y recupera búsquedas recientes.',
-      'Weather dashboard with a Titanium Bento Grid layout, interactive forecasts, and air quality. Check local conditions, save favorites, and revisit recent searches.',
+      'Consulta el tiempo actual, la previsión por horas y a siete días, y la calidad del aire. Busca ciudades o guarda tus ubicaciones favoritas.',
+      'Check current conditions, hourly and seven-day forecasts, and air quality. Search for cities or save your favorite locations.',
     ],
     features: [
       ['Selecciona un día de la previsión de siete días para explorar su evolución horaria y actualizar las métricas del dashboard.', 'Select a day in the seven-day forecast to explore hourly conditions and update the dashboard metrics.'],
@@ -212,7 +212,7 @@ const projectFacts: Record<string, { title: Copy; problem: Copy; features: Copy[
     gallery: weatherGallery,
     architecture: [
       { name: 'React 19 · TypeScript · Vite', detail: ['Componentes tipados, estado de la previsión y persistencia local de favoritos e historial.', 'Typed components, forecast state, and browser storage for favorites and search history.'] },
-      { name: 'Tailwind CSS 4 · Framer Motion · Recharts · Lucide', detail: ['Cuadrícula Titanium Bento Grid adaptable, transiciones, gráficos de temperatura e iconos.', 'Responsive Titanium Bento Grid layout, transitions, temperature charts, and icons.'] },
+      { name: 'Tailwind CSS 4 · Framer Motion · Recharts · Lucide', detail: ['Estilos, transiciones, gráficos de temperatura e iconos meteorológicos.', 'Styles, transitions, temperature charts, and weather icons.'] },
       { name: 'Open-Meteo · CAMS · GeoNames', detail: ['Open-Meteo sirve la previsión, la calidad del aire basada en CAMS y la búsqueda de ciudades basada en GeoNames.', 'Open-Meteo serves forecasts, CAMS-based air quality, and GeoNames-powered city search.'] },
       { name: 'BigDataCloud', detail: ['Geocodificación inversa para obtener el nombre de la ubicación cuando el navegador comparte las coordenadas.', 'Reverse geocoding resolves the location name when the browser shares coordinates.'] },
     ],

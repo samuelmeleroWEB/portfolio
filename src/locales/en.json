@@ -56,8 +56,8 @@
     },
     "list": {
       "p1": {
-        "title": "Weather Mood Titanium",
-        "desc": "Weather dashboard with a Titanium Bento Grid layout, interactive forecasts, and air quality. Check local conditions, save favorites, and revisit recent searches."
+        "title": "Weather Mood",
+        "desc": "Check current conditions, hourly and seven-day forecasts, and air quality. Search for cities or save your favorite locations."
       },
       "p2": {
         "title": "Restaurant Manager",

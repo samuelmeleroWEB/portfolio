@@ -11,8 +11,8 @@ export const projects: Project[] = [
     {
         id: 'p1',
         number: '01',
-        title: 'Weather Mood Titanium',
-        description: 'Dashboard meteorológico con diseño Titanium Bento Grid, previsiones interactivas y calidad del aire. Consulta tu ubicación, guarda favoritos y recupera búsquedas recientes.',
+        title: 'Weather Mood',
+        description: 'Consulta el tiempo actual, la previsión por horas y a siete días, y la calidad del aire. Busca ciudades o guarda tus ubicaciones favoritas.',
         stack: ['React 19', 'TypeScript', 'Vite', 'Tailwind CSS 4', 'Framer Motion', 'Recharts', 'Lucide', 'Open-Meteo'],
         demoUrl: 'https://weatherappui.vercel.app/',
         githubUrl: 'https://github.com/samuelmeleroWEB/weather-app',
