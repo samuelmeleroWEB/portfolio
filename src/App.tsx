@@ -30,7 +30,15 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.lang = language;
-    document.title = language === 'en' ? 'Samuel Melero | Full Stack Developer' : 'Samuel Melero | Desarrollador Full Stack';
+    document.title = language === 'en' ? 'Samuel Melero | Full-Stack Developer' : 'Samuel Melero | Desarrollador Full Stack';
+    const description = language === 'en'
+      ? 'Web projects, experience, education, and CV of full-stack developer Samuel Melero.'
+      : 'Proyectos web, experiencia, formación y CV de Samuel Melero, desarrollador full stack.';
+    document.querySelector('meta[name="description"]')?.setAttribute('content', description);
+    document.querySelector('meta[property="og:description"]')?.setAttribute('content', description);
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content', document.title);
+    document.querySelector('meta[property="og:locale"]')?.setAttribute('content', language === 'en' ? 'en_US' : 'es_ES');
+    document.querySelector('meta[property="og:locale:alternate"]')?.setAttribute('content', language === 'en' ? 'es_ES' : 'en_US');
   }, [language]);
 
   useEffect(() => {
