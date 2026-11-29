@@ -113,7 +113,7 @@ export default function App() {
   ];
 
   const recruiterLabel = tr('Modo reclutador', 'Recruiter mode');
-  const workspaceLabel = tr('Volver al workspace', 'Back to workspace');
+  const workspaceLabel = tr('Volver al portfolio', 'Back to portfolio');
   const downloadLabel = tr('Descargar CV', 'Download CV');
   const closeLabel = tr('Cerrar', 'Close');
   const mobileLinks = allSections.filter((section) => !links.some((link) => (
@@ -240,7 +240,7 @@ export default function App() {
           <TechnologyMap tr={tr} technology={technology} select={setTechnology} open={openProject} />
           <section className="terminal-panel" id="terminal" tabIndex={-1}>
             <div className="shell terminal-layout">
-              <SectionHeading label={tr('Herramienta de navegación', 'Navigation tool')} title={tr('Abre una terminal.', 'Open a terminal.')}>
+              <SectionHeading label={tr('Herramienta de navegación', 'Navigation tool')} title={tr('Terminal interactiva', 'Interactive terminal')}>
                 <p>{tr('Consulta proyectos, competencias y experiencia desde la línea de comandos.', 'Explore projects, skills and experience from the command line.')}</p>
               </SectionHeading>
               <Terminal tr={tr} execute={run} />

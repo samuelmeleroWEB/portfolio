@@ -19,7 +19,7 @@ export function ContactForm({ tr }: { tr: Translate }) {
       return;
     }
 
-    const subject = tr('Contacto desde el portfolio', 'Contact from the portfolio');
+    const subject = tr('Contacto desde el portfolio', 'Portfolio inquiry');
     const body = String(fields.get('message')) + '\n\n' + fields.get('name') + ' · ' + fields.get('email');
     const url = 'mailto:' + siteConfig.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     setComposeUrl(url);

@@ -10,28 +10,27 @@
     "hello": "Hello, I'm",
     "role": "Full Stack Developer",
     "phrases": [
-      "Full Stack Developer",
-      "Clean and scalable code",
-      "React · Angular · Node.js",
-      "Passionate about web development"
+      "Full-Stack Developer",
+      "React · TypeScript · Node.js",
+      "Web applications and REST APIs"
     ],
-    "cta": "See Projects",
+    "cta": "View projects",
     "cv": "Download CV",
     "scroll": "SCROLL"
   },
   "about": {
-    "title": "01. / About Me",
-    "p1": "I am Samuel Melero, a <highlight>Full Stack Developer</highlight> passionate about building robust digital experiences from the foundations to the interface.",
-    "p2": "I love the perfect balance between creative design and structured code. My focus is on creating scalable solutions, always maintaining clean design and optimal performance, whether optimizing databases or polishing micro-interactions.",
+    "title": "01. / About me",
+    "p1": "I’m Samuel Melero, a <highlight>full-stack developer</highlight>. I work with React and TypeScript on the frontend and Node.js on the backend.",
+    "p2": "During my internship at WUL4, I built interfaces and integrated REST APIs. I’m currently pursuing a master’s in cybersecurity.",
     "stats": {
       "experience": "experience",
       "projects": "projects",
       "technologies": "technologies",
-      "years": "+1 year"
+      "years": "Internship at WUL4"
     }
   },
   "skills": {
-    "title": "02. / Stack",
+    "title": "02. / Technologies",
     "categories": {
       "Frontend": "Frontend",
       "Backend": "Backend",
@@ -48,11 +47,11 @@
   },
   "projects": {
     "title": "03. / Projects",
-    "demo": "View Demo",
+    "demo": "View demo",
     "github": "GitHub",
     "badges": {
-      "dev": "In Development",
-      "improving": "Improving"
+      "dev": "In development",
+      "improving": "In development"
     },
     "list": {
       "p1": {
@@ -65,52 +64,52 @@
       },
       "p3": {
         "title": "Cineverse",
-        "desc": "React and TypeScript redesign of a cinema booking site and its private admin panel."
+        "desc": "Cinema booking site with film listings, showtimes, seat selection, and a private admin panel."
       },
       "p4": {
         "title": "Reminder Calendar",
-        "desc": "Installable planner in graphite and lime with a daily agenda, weekly and monthly calendars, a Pomodoro timer, and activity statistics. Works offline after the first load."
+        "desc": "Personal planner with a daily agenda, weekly and monthly calendars, a Pomodoro timer, and activity stats. You can install it and use it offline after the first load."
       },
       "p5": {
         "title": "Organizator",
-        "desc": "A daily planner that validates schedules, detects conflicts, and builds an agenda with GroqCloud or a local fallback. Tasks that could not be scheduled remain visible as pending."
+        "desc": "Plan your day around work hours, commitments, and tasks. The planner flags overlaps and shows which tasks couldn’t be scheduled."
       },
       "p6": {
         "title": "Personal Portfolio",
-        "desc": "This very portfolio — futuristic terminal design, animations, and Web Components."
+        "desc": "Bilingual portfolio with project details, a downloadable CV, and a recruiter view."
       }
     }
   },
   "certifications": {
     "title": "04. / Certifications",
-    "view": "View Certificate",
+    "view": "View certificate",
     "list": {
       "c1": "Introduction to Programming I",
       "c2": "Introduction to Programming II",
-      "c3": "Mobile App Developer",
+      "c3": "Mobile app development",
       "c4": "Full Stack Developer",
-      "c5": "INF-302: Javascript",
+      "c5": "INF-302: JavaScript",
       "c6": "Cloud Computing",
       "c7": "Cybersecurity in Teleworking",
       "c8": "Professional Communication"
     }
   },
   "contact": {
-    "title": "Let's Talk?",
-    "copied": "Copied!",
-    "name": "Name_",
-    "email": "Email_",
-    "message": "Message_",
-    "send": "Send_Message",
-    "sending": "> Sending message...",
-    "success": "> Message sent successfully ✓",
-    "error": "> Error sending. Try again.",
+    "title": "Get in touch",
+    "copied": "Email copied.",
+    "name": "Name",
+    "email": "Email address",
+    "message": "Message",
+    "send": "Send message",
+    "sending": "Sending message…",
+    "success": "Message sent.",
+    "error": "Couldn’t send the message. Please try again.",
     "required": "Required",
-    "invalid_email": "Invalid Email",
-    "links": "> links_"
+    "invalid_email": "Enter a valid email address.",
+    "links": "Links"
   },
   "footer": {
-    "ready": "System ready."
+    "ready": "Back to top"
   },
   "common": {
     "loading": "Loading...",

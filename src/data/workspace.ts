@@ -127,7 +127,7 @@ const organizatorGallery: ProjectGallery = [
   { images: [organizatorTasks, organizatorTasks], thumbnails: [organizatorTasksSmall, organizatorTasksSmall], caption: ['Configuración de tareas, turnos y bloques fijos junto a la agenda', 'Task, work-hour, and fixed-block settings alongside the agenda'], width: 1600, height: 1103 },
   { images: [organizatorTablet, organizatorTablet], cardImage: organizatorTabletCard, caption: ['Configuración y agenda en una columna a 768 px', 'Settings and agenda in a single column at 768 px'], width: 768, height: 1710 },
   { images: [organizatorMobile, organizatorMobile], cardImage: organizatorMobileCard, caption: ['Cronología con tareas, descanso y reunión a 320 px', 'Timeline with tasks, a break, and a meeting at 320 px'], width: 320, height: 1212 },
-  { images: [organizatorLoading, organizatorLoading], cardImage: organizatorLoadingCard, caption: ['Skeleton de carga con la estructura de la agenda a 375 px', 'Loading skeleton that follows the agenda layout at 375 px'], width: 375, height: 1168 },
+  { images: [organizatorLoading, organizatorLoading], cardImage: organizatorLoadingCard, caption: ['Agenda mientras se está generando en móvil', 'Schedule loading on mobile'], width: 375, height: 1168 },
   { images: [organizatorInitial, organizatorInitial], thumbnails: [organizatorInitialSmall, organizatorInitialSmall], caption: ['Estado inicial con la configuración y la agenda vacía', 'Initial state with settings and an empty agenda'], width: 1280, height: 1016 },
 ];
 const reminderGallery: ProjectGallery = [
@@ -149,11 +149,11 @@ const agentflowTrace: ProjectScreenshot = {
 const projectFacts: Record<string, { title: Copy; problem: Copy; features: Copy[]; architecture?: ArchitectureNode[]; gallery?: ProjectGallery }> = {
   p3: {
     title: ['Cineverse', 'Cineverse'],
-    problem: ['Rediseño responsive en React y TypeScript de la web de reservas de cine y su panel privado de administración. La experiencia pública va de la cartelera y los horarios a la selección de butacas y el carrito.', 'Responsive redesign of a cinema booking site and its private admin panel using React and TypeScript. The public experience runs from film listings and showtimes to seat selection and the cart.'],
+    problem: ['Web de reservas de cine. Consulta la cartelera, elige una sesión y selecciona las butacas antes de añadirlas al carrito. Incluye un panel de administración.', 'Cinema booking site where you can browse films, choose a screening, and add seats to your cart. It includes a private admin panel.'],
     features: [
-      ['Selección de butacas por teclado, gestión del foco en modales y skeletons adaptados al contenido y a la preferencia de movimiento reducido.', 'Keyboard seat selection, dialog focus management, and loading skeletons that match the content and respect reduced-motion preferences.'],
+      ['Puedes recorrer el plano de la sala y seleccionar butacas con el teclado.', 'You can navigate the seat map and select seats with the keyboard.'],
       ['Panel privado con vistas de películas, salas, sesiones y usuarios. La galería muestra datos simulados de administración.', 'Private panel with views for films, screens, screenings, and users. The gallery shows simulated admin data.'],
-      ['La auditoría pública cubrió la selección de butacas y el carrito local. La compra efectiva, el perfil, las reservas y la administración con sesión autorizada siguen pendientes de verificación.', 'The public audit covered seat selection and the local cart. Checkout, profiles, reservations, and administration with an authorized session are still pending verification.'],
+      ['La demo pública permite probar la selección de butacas y el carrito local. La compra, el perfil, las reservas y los cambios de administración requieren una sesión autorizada.', 'You can try seat selection and the local cart in the public demo. Checkout, profiles, bookings, and admin changes require an authorized session.'],
     ],
     gallery: cineverseGallery,
     architecture: [
@@ -164,26 +164,26 @@ const projectFacts: Record<string, { title: Copy; problem: Copy; features: Copy[
   },
   p5: {
     title: ['Organizator', 'Organizator'],
-    problem: ['Planificador diario que valida horarios, detecta conflictos y genera la agenda con GroqCloud o con un sistema local de respaldo. Mantiene visibles las tareas pendientes que quedan sin asignar.', 'A daily planner that validates schedules, detects conflicts, and builds an agenda with GroqCloud or a local fallback. Tasks that could not be scheduled remain visible as pending.'],
+    problem: ['Planifica el día a partir de tus turnos, compromisos y tareas. Detecta solapamientos y muestra qué tareas quedan sin asignar.', 'Plan your day around work hours, commitments, and tasks. The planner flags overlaps and shows which tasks couldn’t be scheduled.'],
     features: [
       ['Configura turnos, bloques fijos y tareas con duración y prioridad. Organizator comprueba los horarios y señala los solapamientos.', 'Set work hours, fixed blocks, and tasks with durations and priorities. Organizator validates time ranges and flags overlaps.'],
       ['GroqCloud genera una agenda cronológica con tareas, descansos y compromisos. Si el servicio no está disponible, el planificador local genera la agenda.', 'GroqCloud builds a timeline for tasks, breaks, and commitments. If the service is unavailable, the local scheduler builds the agenda.'],
       ['Revisa las tareas que quedan pendientes cuando no hay hueco en la agenda.', 'Review tasks that remain pending when they do not fit into the schedule.'],
-      ['Controles con etiquetas accesibles, prioridades identificadas mediante texto e iconos y skeletons que reservan el espacio de la agenda durante la carga.', 'Controls have accessible labels, priorities use text and icons, and loading skeletons reserve space for the agenda.'],
+      ['Cada tarea muestra su prioridad con texto e iconos.', 'Each task shows its priority with a label and an icon.'],
       ['La galería muestra una agenda de ejemplo. La autenticación con Clerk queda pendiente de verificación.', 'The gallery shows a sample agenda. Clerk authentication is pending verification.'],
     ],
     gallery: organizatorGallery,
     architecture: [
       { name: 'Next.js 16 · React 19 · TypeScript', detail: ['Interfaz del planificador y lógica de la agenda.', 'Planner interface and scheduling logic.'] },
       { name: 'GroqCloud', detail: ['Generación de agendas con IA y respaldo del planificador local.', 'AI-generated schedules with a local scheduler as a fallback.'] },
-      { name: 'Tailwind CSS 4 · Framer Motion', detail: ['Estilos y transiciones de la interfaz editorial.', 'Styling and transitions for the editorial interface.'] },
+      { name: 'Tailwind CSS 4 · Framer Motion', detail: ['Estilos y transiciones del planificador.', 'Planner styles and transitions.'] },
     ],
   },
   p4: {
     title: ['Reminder Calendar', 'Reminder Calendar'],
     problem: [
-      'Planificador instalable en grafito y lima con agenda, calendario semanal y mensual, Pomodoro y estadísticas. Funciona sin conexión tras la primera carga.',
-      'Installable planner in graphite and lime with a daily agenda, weekly and monthly calendars, a Pomodoro timer, and activity statistics. Works offline after the first load.',
+      'Planificador personal con agenda diaria, calendarios semanal y mensual, temporizador Pomodoro y estadísticas de actividad. Se puede instalar y usar sin conexión tras la primera carga.',
+      'Personal planner with a daily agenda, weekly and monthly calendars, a Pomodoro timer, and activity stats. You can install it and use it offline after the first load.',
     ],
     features: [
       ['Crea y edita tareas con hora, duración y prioridad. Consulta el progreso diario y la semana en una línea de tiempo.', 'Create and edit tasks with a time, duration, and priority. Check daily progress and see the week on a timeline.'],
@@ -224,8 +224,8 @@ const projectFacts: Record<string, { title: Copy; problem: Copy; features: Copy[
   },
   p6: {
     title: ['Portfolio personal', 'Personal portfolio'],
-    problem: ['Dar acceso a mi trabajo, trayectoria y datos de contacto desde un mismo sitio.', 'Provide a single place for my work, background and contact details.'],
-    features: [['Contenido en español e inglés, navegación por secciones y descarga del CV.', 'Spanish and English content, section navigation and a CV download.']],
+    problem: ['Portfolio bilingüe con mis proyectos web, formación y experiencia.', 'Bilingual portfolio with my web projects, education, and experience.'],
+    features: [['Incluye una vista para reclutadores, fichas de proyectos, el CV y un formulario de contacto.', 'It includes a recruiter view, project details, a downloadable CV, and a contact form.']],
   },
 };
 
@@ -267,14 +267,14 @@ export const workspaceProjects: WorkspaceProject[] = [
     number: '00',
     title: ['AgentFlow AI', 'AgentFlow AI'],
     problem: [
-      'Plataforma de automatización empresarial con agentes de IA, flujos visuales y gestión documental. Permite coordinar tareas y revisar decisiones antes de aprobarlas.',
-      'A business automation platform with AI agents, visual workflows, and document management. It coordinates tasks and lets people review decisions before approving them.',
+      'Herramienta para equipos que necesitan automatizar tareas con agentes de IA. Permite diseñar flujos, consultar documentos y solicitar aprobación antes de continuar.',
+      'A tool for teams automating tasks with AI agents. It lets them build workflows, look up information in documents, and pause for approval before continuing.',
     ],
     stack: ['React', 'TypeScript', 'Vite', 'React Flow', 'Python', 'FastAPI', 'SQLAlchemy', 'SQLite', 'Alembic', 'OpenAI API', 'LangGraph', 'RAG', 'MCP', 'Vitest', 'Playwright', 'pytest'],
     demoUrl: 'https://agentflow-ai-demo-fiea.onrender.com/demo',
     features: [
       ['Editor visual con pasos de agente, herramientas, condiciones y aprobaciones humanas.', 'Visual editor with agent steps, tools, conditions, and human approvals.'],
-      ['Diseño de agentes y biblioteca documental con búsqueda semántica y citas de las fuentes.', 'Agent design and a document library with semantic search and source citations.'],
+      ['Configura agentes y consulta la biblioteca documental con búsqueda semántica y citas.', 'Configure agents and search the document library for relevant passages with source citations.'],
       ['Automatización de flujos mediante una cola persistente e historial con estados por paso y resultados de herramientas.', 'Workflow automation backed by a persistent queue, with a run history that records step status and tool results.'],
     ],
     featured: {
@@ -290,8 +290,8 @@ export const workspaceProjects: WorkspaceProject[] = [
         { images: [agentflowKnowledgeEs, agentflowKnowledgeEn], caption: ['Biblioteca documental con búsqueda y visor de extractos', 'Document library with search and a passage viewer'], width: 1280, height: 720 },
         agentflowTrace,
       ],
-      demoNote: ['La demo utiliza ejecuciones simuladas.', 'The demo uses simulated runs.'],
-      tests: ['Backend · 76 pruebas y 26 subpruebas superadas.', 'Backend · 76 tests and 26 subtests passed.'],
+      demoNote: ['La demo usa documentos ficticios y muestra ejecuciones simuladas.', 'The demo uses fictional documents and simulated runs.'],
+      tests: ['Pruebas del backend con pytest.', 'Backend tests use pytest.'],
     },
   },
   ...otherProjects,
@@ -314,7 +314,7 @@ export const levels: Record<Level, Copy> = {
   basic: ['Básico', 'Basic'],
   learning: ['En formación', 'Learning'],
   practice: ['Práctica actual', 'Current practice'],
-  interest: ['Especialización e interés técnico', 'Specialization interests'],
+  interest: ['Áreas de interés', 'Areas of interest'],
 };
 
 export const relations: [keyof typeof groups, keyof typeof groups][] = [
@@ -407,6 +407,6 @@ export const milestones: Milestone[] = [
 ];
 
 export const profile: Copy = [
-  'Desarrollador Full Stack. Construyo interfaces con React y TypeScript y desarrollo APIs REST con Node.js. Uso asistentes de IA en mi flujo de desarrollo y curso un Máster en Ciberseguridad.',
-  'Full Stack Developer. I build interfaces with React and TypeScript and develop REST APIs with Node.js. I use AI assistants in my development workflow and am pursuing a master’s in cybersecurity.',
+  'Soy desarrollador full stack. Trabajo con React y TypeScript en el frontend y con Node.js en el backend. Durante mis prácticas en WUL4 desarrollé interfaces e integré APIs REST. Actualmente curso un máster en ciberseguridad.',
+  'I’m a full-stack developer working with React and TypeScript on the frontend and Node.js on the backend. During my internship at WUL4, I built interfaces and integrated REST APIs. I’m currently pursuing a master’s in cybersecurity.',
 ];

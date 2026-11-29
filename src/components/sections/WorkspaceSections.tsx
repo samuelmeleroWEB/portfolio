@@ -41,11 +41,11 @@ export function Hero({ tr }: { tr: Translate }) {
     <section className="hero shell" id="hero" tabIndex={-1} aria-labelledby="hero-name">
       <div className="hero-grid">
         <div className="hero-copy">
-          <div className="eyebrow hero-label"><span aria-hidden="true">+</span> {tr('Espacio de desarrollo interactivo', 'Interactive Developer Workspace')}</div>
+          <div className="eyebrow hero-label"><span aria-hidden="true">+</span> {tr('Portfolio', 'Developer Portfolio')}</div>
           <h1 id="hero-name">Samuel <span>Melero<span className="hero-period">.</span></span></h1>
           <div className="hero-description">
-            <p className="hero-role">Full Stack Developer</p>
-            <p>{tr('Desarrollo de software asistido por IA y formación en ciberseguridad.', 'AI-assisted software development and cybersecurity studies.')}</p>
+            <p className="hero-role">{tr('Desarrollador Full Stack', 'Full-Stack Developer')}</p>
+            <p>{tr('Desarrollo aplicaciones web con React, TypeScript y Node.js.', 'I build web applications with React, TypeScript, and Node.js.')}</p>
           </div>
           <div className="hero-actions">
             <a className="button button-accent" href="#proyectos">{tr('Explorar proyectos', 'Explore projects')}</a>
@@ -147,7 +147,7 @@ export function ProjectGallery({ tr, open }: { tr: Translate; open: (project: Wo
       <div className="shell">
         <header className="gallery-heading">
           <h2 id="projects-heading">{tr('Proyectos', 'Projects')}<span>.</span></h2>
-          <p>{tr('Aplicaciones web, desde la interfaz hasta los datos.', 'Web applications, from interface to data.')}</p>
+          <p>{tr('Aplicaciones web con demos, capturas y detalles técnicos.', 'Web applications with demos, screenshots, and technical details.')}</p>
         </header>
         <div className="gallery">{workspaceProjects.map(exhibit)}</div>
       </div>
@@ -158,7 +158,7 @@ export function ProjectGallery({ tr, open }: { tr: Translate; open: (project: Wo
 export function projectStatus(project: WorkspaceProject, tr: Translate) {
   if (project.featured) return tr('Proyecto destacado', 'Featured project');
   if (project.badgeType === 'warning') return tr('En desarrollo', 'In development');
-  if (project.badgeType === 'info') return tr('En mejora', 'Being improved');
+  if (project.badgeType === 'info') return tr('En desarrollo', 'In development');
   return tr('Demo publicada', 'Published demo');
 }
 
@@ -200,8 +200,8 @@ export function ProjectDetail({ project, tr }: { project: WorkspaceProject; tr: 
         : <img {...project.preview} sizes="(min-width: 850px) 780px, 90vw" alt={tr('Vista de ', 'Preview of ') + tr(...project.title)} decoding="async" />}
       <figcaption>{tr(...project.title)}</figcaption>
     </figure>}
-    <h3>{featured ? tr('Descripción', 'Overview') : tr('Problema', 'Problem')}</h3><p>{tr(...project.problem)}</p>
-    <h3>{project.badgeType === 'warning' ? tr('Alcance documentado', 'Documented scope') : tr('Funcionalidades', 'Features')}</h3>
+    <h3>{tr('Descripción', 'Overview')}</h3><p>{tr(...project.problem)}</p>
+    <h3>{project.badgeType === 'warning' ? tr('Alcance', 'Scope') : tr('Funcionalidades', 'Features')}</h3>
     <ul className="feature-list">{project.features.map((feature) => <li key={feature[0]}>{tr(...feature)}</li>)}</ul>
     {featured && <>
       <p>{tr(...featured.tests)}</p>
@@ -247,7 +247,7 @@ export function TechnologyMap({ tr, technology, select, open }: {
 
   return (
     <section id="habilidades" className="tech-panel shell" tabIndex={-1}>
-      <SectionHeading label={tr('Mapa tecnológico', 'Technology map')} title={tr('Cómo conecto las piezas.', 'How the pieces connect.')} />
+      <SectionHeading label={tr('Mapa tecnológico', 'Technology map')} title={tr('Tecnologías', 'Technologies')} />
       <div className="technology-layout">
         <div className="tech-browser">
           <div className="tech-map" role="group" aria-label={tr('Áreas tecnológicas', 'Technology areas')}>
@@ -339,7 +339,7 @@ export function Recruiter({ tr, open, openCertificate, certificateTitle }: {
   return <div className="recruiter shell" id="recruiter" tabIndex={-1}>
     <p className="eyebrow"><span aria-hidden="true">+</span> {tr('Modo reclutador', 'Recruiter mode')}</p>
     <h1>Samuel Melero</h1>
-    <p className="hero-role">Full Stack Developer</p>
+    <p className="hero-role">{tr('Desarrollador Full Stack', 'Full-Stack Developer')}</p>
     <p className="recruiter-profile" id="recruiter-profile" tabIndex={-1}>{tr(...profile)}</p>
     <div className="detail-links">
       <a className="button button-accent" href={siteConfig.cvUrl} download>{tr('Descargar CV', 'Download CV')}<FiDownload aria-hidden="true" /></a>
@@ -405,7 +405,7 @@ export function Contact({ tr, id }: { tr: Translate; id: string }) {
           <a className="contact-email" href={'mailto:' + siteConfig.email}>{siteConfig.email}</a>
           <button className="contact-copy" type="button" aria-label={tr('Copiar correo', 'Copy email')} onClick={() => { void copyEmail(); }}><FiCopy aria-hidden="true" /></button>
         </div>
-        <p className="contact-copy-status" role="status">{copyStatus === 'copied' ? tr('Correo copiado.', 'Email copied.') : copyStatus === 'failed' ? tr('Mantén pulsada la dirección para copiarla.', 'Select the address to copy it.') : ''}</p>
+        <p className="contact-copy-status" role="status">{copyStatus === 'copied' ? tr('Correo copiado.', 'Email copied.') : copyStatus === 'failed' ? tr('Selecciona la dirección para copiarla.', 'Select the address to copy it.') : ''}</p>
         <div className="contact-socials mono"><ExternalLink href={siteConfig.github}><FiGithub aria-hidden="true" /> GitHub</ExternalLink><ExternalLink href={siteConfig.linkedin}><FiLinkedin aria-hidden="true" /> LinkedIn</ExternalLink></div>
       </div>
       <ContactForm tr={tr} />

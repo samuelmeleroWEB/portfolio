@@ -11,27 +11,26 @@
     "role": "Desarrollador Full Stack",
     "phrases": [
       "Desarrollador Full Stack",
-      "Código limpio y escalable",
-      "React · Angular · Node.js",
-      "Apasionado por el desarrollo web"
+      "React · TypeScript · Node.js",
+      "APIs REST y aplicaciones web"
     ],
-    "cta": "Ver Proyectos",
+    "cta": "Ver proyectos",
     "cv": "Descargar CV",
-    "scroll": "SCROLL"
+    "scroll": "DESPLAZAR"
   },
   "about": {
-    "title": "01. / Sobre Mí",
-    "p1": "Soy Samuel Melero, un <highlight>Desarrollador Full Stack</highlight> apasionado por construir experiencias digitales sólidas desde los cimientos hasta la interfaz.",
-    "p2": "Me encanta el equilibrio perfecto entre el diseño creativo y el código estructurado. Mi enfoque se centra en crear soluciones escalables, manteniendo siempre el diseño limpio y el rendimiento óptimo, ya sea optimizando bases de datos o puliendo micro-interacciones.",
+    "title": "01. / Sobre mí",
+    "p1": "Soy Samuel Melero, <highlight>desarrollador full stack</highlight>. Trabajo con React y TypeScript en el frontend y con Node.js en el backend.",
+    "p2": "Durante mis prácticas en WUL4 desarrollé interfaces e integré APIs REST. Actualmente curso un máster en ciberseguridad.",
     "stats": {
       "experience": "experiencia",
       "projects": "proyectos",
       "technologies": "tecnologías",
-      "years": "+1 año"
+      "years": "Prácticas en WUL4"
     }
   },
   "skills": {
-    "title": "02. / Stack",
+    "title": "02. / Tecnologías",
     "categories": {
       "Frontend": "Frontend",
       "Backend": "Backend",
@@ -51,8 +50,8 @@
     "demo": "Ver demo",
     "github": "GitHub",
     "badges": {
-      "dev": "En Desarrollo",
-      "improving": "Mejorando"
+      "dev": "En desarrollo",
+      "improving": "En desarrollo"
     },
     "list": {
       "p1": {
@@ -65,31 +64,31 @@
       },
       "p3": {
         "title": "Cineverse",
-        "desc": "Rediseño en React y TypeScript de la web de reservas de cine y su panel privado de administración."
+        "desc": "Web de reservas de cine con cartelera, sesiones, selección de butacas y un panel de administración."
       },
       "p4": {
         "title": "Reminder Calendar",
-        "desc": "Planificador instalable en grafito y lima con agenda, calendario semanal y mensual, Pomodoro y estadísticas. Funciona sin conexión tras la primera carga."
+        "desc": "Planificador personal con agenda diaria, calendarios semanal y mensual, temporizador Pomodoro y estadísticas de actividad. Se puede instalar y usar sin conexión tras la primera carga."
       },
       "p5": {
         "title": "Organizator",
-        "desc": "Planificador diario que valida horarios, detecta conflictos y genera la agenda con GroqCloud o con un sistema local de respaldo. Mantiene visibles las tareas pendientes que quedan sin asignar."
+        "desc": "Planifica el día a partir de tus turnos, compromisos y tareas. Detecta solapamientos y muestra qué tareas quedan sin asignar."
       },
       "p6": {
         "title": "Portfolio Personal",
-        "desc": "Este mismo portafolio — diseño terminal futurista, animaciones y Web Components."
+        "desc": "Portfolio bilingüe con fichas de proyectos, CV y una vista para reclutadores."
       }
     }
   },
   "certifications": {
     "title": "04. / Certificaciones",
-    "view": "Ver Certificado",
+    "view": "Ver certificado",
     "list": {
       "c1": "Introducción a la programación I",
       "c2": "Introducción a la programación II",
-      "c3": "Desarrollador de app móviles",
+      "c3": "Desarrollo de aplicaciones móviles",
       "c4": "Desarrollador full stack",
-      "c5": "INF-302: Javascript",
+      "c5": "INF-302: JavaScript",
       "c6": "Cloud Computing",
       "c7": "Ciberseguridad en el teletrabajo",
       "c8": "Comunicación Profesional"
@@ -98,19 +97,19 @@
   "contact": {
     "title": "¿Hablamos?",
     "copied": "¡Copiado!",
-    "name": "Nombre_",
-    "email": "Email_",
-    "message": "Mensaje_",
-    "send": "Enviar_Mensaje",
-    "sending": "> Enviando mensaje...",
-    "success": "> Mensaje enviado correctamente ✓",
-    "error": "> Error al enviar. Inténtalo de nuevo.",
+    "name": "Nombre",
+    "email": "Correo electrónico",
+    "message": "Mensaje",
+    "send": "Enviar mensaje",
+    "sending": "Enviando mensaje…",
+    "success": "Mensaje enviado.",
+    "error": "No se pudo enviar el mensaje. Inténtalo de nuevo.",
     "required": "Requerido",
-    "invalid_email": "Email inválido",
-    "links": "> links_"
+    "invalid_email": "Introduce un correo válido.",
+    "links": "Enlaces"
   },
   "footer": {
-    "ready": "System ready."
+    "ready": "Volver arriba"
   },
   "common": {
     "loading": "Cargando...",
