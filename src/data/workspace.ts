@@ -219,8 +219,8 @@ const projectFacts: Record<string, { title: Copy; problem: Copy; features: Copy[
   },
   p2: {
     title: ['Restaurant Manager', 'Restaurant Manager'],
-    problem: ['Centralizar la gestión de mesas, pedidos y carta en un restaurante.', 'Centralize table, order and menu management for a restaurant.'],
-    features: [['Ámbito del proyecto en desarrollo: mesas, pedidos y carta.', 'Scope of the work in progress: tables, orders and menus.']],
+    problem: ['Aplicación en desarrollo para gestionar mesas, pedidos y carta en restaurantes.', 'App in development for restaurant staff to manage tables, orders, and menus.'],
+    features: [['Incluye un panel de mesas y una vista para consultar la carta.', 'It includes a table dashboard and a menu view.']],
   },
   p6: {
     title: ['Portfolio personal', 'Personal portfolio'],

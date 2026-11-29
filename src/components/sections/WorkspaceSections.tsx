@@ -45,7 +45,7 @@ export function Hero({ tr }: { tr: Translate }) {
           <h1 id="hero-name">Samuel <span>Melero<span className="hero-period">.</span></span></h1>
           <div className="hero-description">
             <p className="hero-role">{tr('Desarrollador Full Stack', 'Full-Stack Developer')}</p>
-            <p>{tr('Desarrollo aplicaciones web con React, TypeScript y Node.js.', 'I build web applications with React, TypeScript, and Node.js.')}</p>
+            <p>{tr('Desarrollo aplicaciones web con React, TypeScript, Node.js y Python, integrando inteligencia artificial y automatización para resolver problemas reales.', 'I develop web applications using React, TypeScript, Node.js, and Python, integrating artificial intelligence and automation to solve real-world problems.')}</p>
           </div>
           <div className="hero-actions">
             <a className="button button-accent" href="#proyectos">{tr('Explorar proyectos', 'Explore projects')}</a>
