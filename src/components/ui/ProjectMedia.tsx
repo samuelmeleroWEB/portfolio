@@ -10,6 +10,7 @@ export type GallerySlide = {
   srcSet?: string;
   cardImage?: string;
   placeholder?: string;
+  fit?: 'contain';
   width: number;
   height: number;
   alt: string;
@@ -110,11 +111,16 @@ export function ProjectMedia({ slides, sizes, title, tr }: {
 
   function image(fullSize: boolean) {
     const cardImage = fullSize ? undefined : slide.cardImage;
+    const imageSizes = slide.fit === 'contain' && slide.width < slide.height
+      ? '(min-width: 850px) 220px, (min-width: 720px) 180px, 25vw' : sizes;
     return <img key={slide.src} src={cardImage ?? slide.src} srcSet={fullSize ? undefined : slide.srcSet}
-      sizes={fullSize ? undefined : sizes} width={cardImage ? 960 : slide.width} height={cardImage ? 540 : slide.height}
+      sizes={fullSize ? undefined : imageSizes} width={cardImage ? 960 : slide.width} height={cardImage ? 540 : slide.height}
       alt={slide.alt} loading={fullSize || index > 0 ? 'eager' : 'lazy'} decoding="async" draggable={false}
       onLoad={(event) => { event.currentTarget.dataset.loaded = ''; }} />;
   }
+
+  const placeholder = slide.placeholder && <span className="gallery-placeholder" aria-hidden="true"
+    style={{ backgroundImage: `url("${slide.placeholder}")` }} />;
 
   function controls(withCaption: boolean) {
     if (!multiple && !withCaption) return null;
@@ -149,9 +155,8 @@ export function ProjectMedia({ slides, sizes, title, tr }: {
         onClick={(event) => {
           if (event.detail === 0 || !handledTouch.current) openViewer(event.currentTarget);
         }}>
-        <span className="gallery-image">
-          {slide.placeholder && <span className="gallery-placeholder" aria-hidden="true"
-            style={{ backgroundImage: `url("${slide.placeholder}")` }} />}
+        <span className="gallery-image" data-fit={slide.fit}>
+          {placeholder}
           {image(false)}
           {hoverVideo && slide.video && <HoverVideo video={slide.video} />}
         </span>
@@ -162,7 +167,10 @@ export function ProjectMedia({ slides, sizes, title, tr }: {
     {viewer && <WorkspaceDialog kind="image-viewer" title={title} closeLabel={tr('Cerrar visor', 'Close image viewer')}
       close={() => setViewer(false)} onKeyDown={navigate}>
       <figure className="gallery-viewer-content">
-        <div className="gallery-viewer-stage" {...swipeHandlers}>{image(true)}</div>
+        <div className="gallery-viewer-stage" data-fit={slide.fit} {...swipeHandlers}>
+          {slide.fit === 'contain' && placeholder}
+          {image(true)}
+        </div>
         {controls(true)}
       </figure>
     </WorkspaceDialog>}

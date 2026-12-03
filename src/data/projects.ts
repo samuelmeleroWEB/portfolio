@@ -1,7 +1,7 @@
 import { Project } from '../types';
 
 import weatherImg from '../assets/images/projects/titanium-dashboard-es-960.webp';
-import restaurantImg from '../assets/images/projects/restaurant.webp';
+import { restaurantGallery, restaurantOverview } from './restaurant';
 import cinemaImg from '../assets/images/projects/cineverse-inicio.webp';
 import calendarImg from '../assets/images/projects/reminder-agenda.webp';
 import organizatorImg from '../assets/images/projects/organizator-agenda.webp';
@@ -22,13 +22,12 @@ export const projects: Project[] = [
         id: 'p2',
         number: '02',
         title: 'Restaurant Manager',
-        description: 'Sistema de gestión de mesas, pedidos y carta para restaurantes.',
-        stack: ['React', 'Node.js', 'MongoDB'],
-        demoUrl: '#',
+        description: restaurantOverview[0],
+        stack: ['React', 'React Router', 'CSS Modules', 'Axios', 'Node.js', 'Express', 'MongoDB', 'Mongoose'],
+        demoUrl: 'https://restaurant-manager-demo-theta.vercel.app/login',
+        frontendUrl: 'https://github.com/samuelmeleroWEB/FrontRestaurant',
         githubUrl: 'https://github.com/samuelmeleroWEB/restaurant-manager',
-        image: restaurantImg,
-        badge: 'En Desarrollo',
-        badgeType: 'warning'
+        image: restaurantGallery[0].images[0]
     },
     {
         id: 'p3',

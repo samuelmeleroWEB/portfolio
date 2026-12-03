@@ -41,7 +41,7 @@ export function WorkspaceDialog({ title, closeLabel, close, children, kind, onKe
       aria-labelledby={titleId}
       tabIndex={-1}
       onKeyDown={onKeyDown}
-      onCancel={(event) => { event.preventDefault(); close(); }}
+      onCancel={(event) => { event.preventDefault(); event.stopPropagation(); close(); }}
       onClick={(event) => {
         if (event.target !== event.currentTarget) return;
         const box = event.currentTarget.getBoundingClientRect();

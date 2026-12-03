@@ -12,8 +12,6 @@ import portrait from '../../assets/images/projects/imgprofile.webp';
 import playwrightLogo from '../../assets/images/playwright.svg';
 import portfolioGallery from '../../assets/images/projects/imgporfolio-gallery.webp';
 import portfolioGallerySmall from '../../assets/images/projects/imgporfolio-gallery-640.webp';
-import restaurantGallery from '../../assets/images/projects/restaurant-gallery.webp';
-import restaurantGallerySmall from '../../assets/images/projects/restaurant-gallery-640.webp';
 import { ContactForm } from './WorkspaceContact';
 import { ProjectMedia } from '../ui/ProjectMedia';
 import type { GallerySlide } from '../ui/ProjectMedia';
@@ -78,18 +76,17 @@ export function Hero({ tr }: { tr: Translate }) {
 }
 
 const galleryImages: Record<string, readonly [string, string]> = {
-  p2: [restaurantGallery, restaurantGallerySmall],
   p6: [portfolioGallery, portfolioGallerySmall],
 };
 
-function localizeScreenshot({ images, thumbnails, cardImage, card, placeholder, width, height, caption, video }: ProjectScreenshot, tr: Translate): GallerySlide {
+function localizeScreenshot({ images, thumbnails, thumbnailWidth = 640, cardImage, card, placeholder, fit, width, height, caption, video }: ProjectScreenshot, tr: Translate): GallerySlide {
   const src = tr(...images);
   const responsiveCard = card && tr(...card.images);
   return {
-    src, width, height, video, placeholder, alt: tr(...caption),
+    src, width, height, video, placeholder, fit, alt: tr(...caption),
     cardImage: responsiveCard ?? cardImage,
     srcSet: card ? `${tr(...card.thumbnails)} 480w, ${responsiveCard} 960w`
-      : thumbnails && `${tr(...thumbnails)} 640w, ${src} ${width}w`,
+      : thumbnails && `${tr(...thumbnails)} ${thumbnailWidth}w, ${src} ${width}w`,
   };
 }
 
@@ -115,9 +112,21 @@ function projectSlides(project: WorkspaceProject, tr: Translate): [GallerySlide,
   }];
 }
 
+function RepositoryLinks({ project }: { project: WorkspaceProject }) {
+  return <>
+    {project.frontendUrl && <ExternalLink href={project.frontendUrl} className="button button-line">
+      <FiGithub aria-hidden="true" />GitHub Frontend
+    </ExternalLink>}
+    {project.githubUrl && <ExternalLink href={project.githubUrl} className="button button-line">
+      <FiGithub aria-hidden="true" />{project.frontendUrl ? 'GitHub Backend' : 'GitHub'}
+    </ExternalLink>}
+  </>;
+}
+
 export function ProjectGallery({ tr, open }: { tr: Translate; open: (project: WorkspaceProject) => void }) {
   const exhibit = (project: WorkspaceProject) => {
     const featured = project.featured;
+    const demoNote = featured?.demoNote ?? project.demoNote;
     const title = tr(...project.title);
 
     return <article key={project.id} className={featured ? 'gallery-project gallery-featured' : 'gallery-project'} aria-labelledby={`title-${project.id}`}>
@@ -134,10 +143,10 @@ export function ProjectGallery({ tr, open }: { tr: Translate; open: (project: Wo
           {project.demoUrl && project.demoUrl !== '#' && <ExternalLink href={project.demoUrl} className={featured ? 'button button-accent' : 'button gallery-demo'}>
             {featured ? tr('Probar demo', 'Try demo') : <>Demo<FiArrowUpRight aria-hidden="true" /></>}
           </ExternalLink>}
-          {project.githubUrl && <ExternalLink href={project.githubUrl} className="button button-line"><FiGithub aria-hidden="true" />GitHub</ExternalLink>}
+          <RepositoryLinks project={project} />
           <button type="button" className="button gallery-detail" aria-haspopup="dialog" onClick={() => open(project)}>{tr('Detalles', 'Details')}<FiPlus aria-hidden="true" /></button>
         </div>
-        {featured && <p className="project-demo-note">{tr(...featured.demoNote)}</p>}
+        {demoNote && <p className="project-demo-note">{tr(...demoNote)}</p>}
       </div>
     </article>;
   };
@@ -177,6 +186,7 @@ export function ProjectDetail({ project, tr }: { project: WorkspaceProject; tr: 
   const id = useId();
   const node = project.architecture?.[active];
   const featured = project.featured;
+  const demoNote = featured?.demoNote ?? project.demoNote;
   const cover = project.gallery?.[0];
   const preview = cover?.card ? localizeScreenshot(cover, tr) : undefined;
 
@@ -194,7 +204,8 @@ export function ProjectDetail({ project, tr }: { project: WorkspaceProject; tr: 
     </dl>
     {featured ? <figure className="detail-screen">
       <img src={tr(...featured.cover.images)} width={featured.cover.width} height={featured.cover.height} alt={tr(...featured.cover.caption)} decoding="async" />
-    </figure> : <figure className="detail-screen">
+    </figure> : cover?.fit === 'contain' ? <ProjectMedia slides={projectSlides(project, tr)} title={tr(...project.title)}
+      sizes="(min-width: 850px) 640px, 72vw" tr={tr} /> : <figure className="detail-screen">
       {preview ? <img src={preview.cardImage} srcSet={preview.srcSet} width={960} height={540}
         sizes="(min-width: 850px) 780px, 90vw" alt={preview.alt} decoding="async" />
         : <img {...project.preview} sizes="(min-width: 850px) 780px, 90vw" alt={tr('Vista de ', 'Preview of ') + tr(...project.title)} decoding="async" />}
@@ -226,9 +237,9 @@ export function ProjectDetail({ project, tr }: { project: WorkspaceProject; tr: 
       {project.demoUrl && project.demoUrl !== '#' && <ExternalLink className="button button-accent" href={project.demoUrl}>
         {featured ? tr('Probar demo', 'Try demo') : tr('Abrir demo', 'Open demo')}
       </ExternalLink>}
-      {project.githubUrl && <ExternalLink className="button button-line" href={project.githubUrl}><FiGithub aria-hidden="true" /> GitHub</ExternalLink>}
+      <RepositoryLinks project={project} />
     </div>
-    {featured && <p className="project-demo-note">{tr(...featured.demoNote)}</p>}
+    {demoNote && <p className="project-demo-note">{tr(...demoNote)}</p>}
   </article>;
 }
 
@@ -370,7 +381,14 @@ export function Recruiter({ tr, open, openCertificate, certificateTitle }: {
       </section>
       <CertificateList tr={tr} title={certificateTitle} open={openCertificate} id="recruiter-certificates" />
       <section id="recruiter-projects" tabIndex={-1}><h2>{tr('Proyectos destacados', 'Selected projects')}</h2>
-        <ol className="recruiter-projects">{workspaceProjects.slice(0, 5).map((project) => <li key={project.id}><button type="button" onClick={() => open(project)}>{tr(...project.title)}<FiPlus aria-hidden="true" /></button><p>{tr(...project.problem)}</p></li>)}</ol>
+        <ol className="recruiter-projects">{workspaceProjects.slice(0, 6).map((project) => <li key={project.id}>
+          <button type="button" onClick={() => open(project)}>{tr(...project.title)}<FiPlus aria-hidden="true" /></button>
+          <p>{tr(...project.problem)}</p>
+          {project.frontendUrl && <div className="gallery-actions">
+            {project.demoUrl && <ExternalLink href={project.demoUrl} className="button gallery-demo">{tr('Probar demo', 'Try demo')}</ExternalLink>}
+            <RepositoryLinks project={project} />
+          </div>}
+        </li>)}</ol>
       </section>
     </div>
   </div>;

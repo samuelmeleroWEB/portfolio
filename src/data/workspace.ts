@@ -19,7 +19,7 @@ import weatherMobile from '../assets/images/projects/titanium-mobile-full.webp';
 import weatherMobileCard from '../assets/images/projects/titanium-mobile-960.webp';
 import weatherMobileSmall from '../assets/images/projects/titanium-mobile-480.webp';
 import weatherMobileSkeleton from '../assets/images/projects/titanium-mobile-skeleton.webp';
-import restaurantSmall from '../assets/images/projects/restaurant-640.webp';
+import { restaurantGallery, restaurantOverview } from './restaurant';
 import cineverseCover from '../assets/images/projects/cineverse-inicio.webp';
 import cineverseSmall from '../assets/images/projects/cineverse-inicio-640.webp';
 import cineverseBillboard from '../assets/images/projects/cineverse-cartelera.webp';
@@ -74,15 +74,17 @@ export type ProjectVideo = { src: string; type: 'video/webm' | 'video/mp4' };
 export type ProjectScreenshot = {
   images: Copy;
   thumbnails?: Copy;
+  thumbnailWidth?: number;
   cardImage?: string;
   card?: { images: Copy; thumbnails: Copy };
   placeholder?: string;
+  fit?: 'contain';
   caption: Copy;
   width: number;
   height: number;
   video?: ProjectVideo;
 };
-type ProjectGallery = [ProjectScreenshot, ...ProjectScreenshot[]];
+export type ProjectGallery = [ProjectScreenshot, ...ProjectScreenshot[]];
 const weatherGallery: ProjectGallery = [
   {
     images: [weatherDashboardEs, weatherDashboardEn],
@@ -146,7 +148,14 @@ const agentflowTrace: ProjectScreenshot = {
   height: 720,
 };
 
-const projectFacts: Record<string, { title: Copy; problem: Copy; features: Copy[]; architecture?: ArchitectureNode[]; gallery?: ProjectGallery }> = {
+const projectFacts: Record<string, {
+  title: Copy;
+  problem: Copy;
+  features: Copy[];
+  architecture?: ArchitectureNode[];
+  gallery?: ProjectGallery;
+  demoNote?: Copy;
+}> = {
   p3: {
     title: ['Cineverse', 'Cineverse'],
     problem: ['Web de reservas de cine. Consulta la cartelera, elige una sesión y selecciona las butacas antes de añadirlas al carrito. Incluye un panel de administración.', 'Cinema booking site where you can browse films, choose a screening, and add seats to your cart. It includes a private admin panel.'],
@@ -219,8 +228,24 @@ const projectFacts: Record<string, { title: Copy; problem: Copy; features: Copy[
   },
   p2: {
     title: ['Restaurant Manager', 'Restaurant Manager'],
-    problem: ['Aplicación en desarrollo para gestionar mesas, pedidos y carta en restaurantes.', 'App in development for restaurant staff to manage tables, orders, and menus.'],
-    features: [['Incluye un panel de mesas y una vista para consultar la carta.', 'It includes a table dashboard and a menu view.']],
+    problem: restaurantOverview,
+    demoNote: [
+      'Prueba los perfiles de administración, camarero y cocina sin registrarte. La demo usa datos ficticios y cada pestaña mantiene su propia sesión.',
+      'Try the manager, waiter, and kitchen roles without signing up. The demo uses fictional data, and each browser tab keeps its own session.',
+    ],
+    features: [
+      ['Sala consulta el plano de ocupación, abre y asigna mesas y puede trasladar una comanda a otra mesa.', 'Waitstaff can check the floor plan, open and assign tables, and transfer an order to another table.'],
+      ['El TPV permite añadir platos y bebidas de la carta a una misma comanda y anotar observaciones por producto o para todo el pedido.', 'The point of sale lets staff add dishes and drinks to the same order and leave notes for individual items or the whole order.'],
+      ['Cocina actualiza el estado de cada plato. Sala confirma las bebidas por separado y consulta qué platos están listos para servir.', 'Kitchen staff update each dish as it moves through preparation. Waitstaff confirm drinks separately and see which dishes are ready to serve.'],
+      ['El personal cierra la cuenta y registra internamente el importe y la forma de cobro. En la demo, el efectivo y la tarjeta se simulan sin procesar transacciones.', 'Staff close the bill and record the amount and payment method internally. In the demo, cash and card payments are simulated without processing transactions.'],
+      ['Administración consulta el historial y las estadísticas de ventas, filtra operaciones, exporta a CSV y gestiona empleados con permisos por rol.', 'Managers review sales history and statistics, filter transactions, export CSV files, and manage employees with role-based permissions.'],
+    ],
+    gallery: restaurantGallery,
+    architecture: [
+      { name: 'React · React Router', detail: ['Interfaz de sala, cocina y administración con CSS Modules y acceso a la API mediante Axios.', 'Waitstaff, kitchen, and admin views styled with CSS Modules and connected to the API through Axios.'] },
+      { name: 'Node.js · Express', detail: ['API REST que comprueba permisos, aplica las transiciones de las comandas y calcula el importe de la cuenta.', 'REST API that checks permissions, applies order status changes, and calculates the bill total.'] },
+      { name: 'MongoDB · Mongoose', detail: ['La aplicación conectada guarda mesas, catálogo, comandas, empleados y ventas. La demo mantiene los cambios de forma local en cada sesión.', 'The connected app stores tables, menu items, orders, employees, and sales. The demo keeps changes local to each session.'] },
+    ],
   },
   p6: {
     title: ['Portfolio personal', 'Personal portfolio'],
@@ -233,15 +258,14 @@ const previews = {
   p3: [cineverseSmall, 1440, 1000],
   p5: [organizatorSmall, 1440, 1143],
   p4: [reminderAgendaSmall, 1440, 1040],
-  p2: [restaurantSmall, 1440, 960],
   p6: [portfolioSmall, 1440, 870],
 } as const;
 
-const projectOrder = ['p3', 'p5', 'p4', 'p1', 'p2', 'p6'] as const;
+const projectOrder = ['p2', 'p3', 'p5', 'p4', 'p1', 'p6'] as const;
 
 const otherProjects = projectOrder.map((id, index) => {
   const project = projects.find((item) => item.id === id)!;
-  const preview = id === 'p1' ? undefined : previews[id];
+  const preview = id === 'p1' || id === 'p2' ? undefined : previews[id];
   return {
     ...project,
     ...projectFacts[id],
@@ -357,10 +381,14 @@ export const technologies: Technology[] = [
     projectIds: name === 'Angular' ? ['p4'] : ['React', 'Tailwind CSS'].includes(name) ? ['p1'] : undefined,
   })),
   { name: 'Express', group: 'backend', level: 'acquired', detail: ['Framework de Node.js para construir APIs.', 'Node.js framework for building APIs.'], projectIds: ['p3'] },
-  { name: 'API REST', group: 'backend', level: 'acquired', detail: ['Comunicación HTTP entre aplicaciones y servicios.', 'HTTP communication between applications and services.'], projectIds: ['p3', 'p1'] },
+  { name: 'API REST', group: 'backend', level: 'acquired', detail: ['Comunicación HTTP entre aplicaciones y servicios.', 'HTTP communication between applications and services.'], projectIds: ['p3', 'p1', 'p2'] },
+  { name: 'React Router', group: 'frontend', level: 'acquired', detail: ['Navegación entre las vistas disponibles para cada perfil.', 'Routing between the views available to each role.'] },
+  { name: 'CSS Modules', group: 'frontend', level: 'acquired', detail: ['Estilos locales para los componentes de cada vista.', 'Locally scoped styles for components in each view.'] },
+  { name: 'Axios', group: 'frontend', level: 'acquired', detail: ['Cliente HTTP de la aplicación conectada y adaptador local para la demo.', 'HTTP client for the connected app and a local adapter for the demo.'] },
+  { name: 'Mongoose', group: 'data', level: 'acquired', detail: ['Modelos de MongoDB para mesas, comandas y ventas.', 'MongoDB models for tables, orders, and sales.'] },
   { name: 'Java', group: 'backend', level: 'basic', detail: ['Fundamentos del lenguaje.', 'Language fundamentals.'] },
   { name: 'React Flow', group: 'frontend', level: 'acquired', detail: ['Editor visual de flujos con nodos y conexiones.', 'Visual workflow editor with nodes and edges.'] },
-  { name: 'Vite', group: 'frontend', level: 'acquired', detail: ['Servidor de desarrollo y compilación del frontend.', 'Development server and frontend builds.'] },
+  { name: 'Vite', group: 'frontend', level: 'acquired', detail: ['Servidor de desarrollo y compilación del frontend.', 'Development server and frontend builds.'], projectIds: ['p2'] },
   { name: 'Framer Motion', group: 'frontend', level: 'acquired', detail: ['Transiciones entre los estados del dashboard.', 'Transitions between dashboard states.'], projectIds: ['p1'] },
   { name: 'Recharts', group: 'frontend', level: 'acquired', detail: ['Gráficos interactivos para la evolución de la temperatura.', 'Interactive charts for temperature trends.'] },
   { name: 'Lucide', group: 'frontend', level: 'acquired', detail: ['Iconos de la interfaz y de las condiciones meteorológicas.', 'Icons for the interface and weather conditions.'] },
@@ -391,7 +419,7 @@ export const technologies: Technology[] = [
   { name: 'MCP', group: 'ai', level: 'practice', detail: ['Descubrimiento y ejecución de herramientas con Model Context Protocol.', 'Tool discovery and execution with Model Context Protocol.'] },
   { name: 'LLM security', label: ['Seguridad de LLM', 'LLM security'], group: 'ai', level: 'interest', detail: ['Protección de datos y evaluación de riesgos en aplicaciones con modelos de lenguaje.', 'Data protection and risk evaluation for applications powered by language models.'] },
   { name: 'Ciberseguridad / Cybersecurity', group: 'security', level: 'learning', detail: ['Máster en Ciberseguridad en curso.', 'Master’s in Cybersecurity in progress.'] },
-  { name: 'JWT', group: 'security', level: 'acquired', detail: ['Autenticación mediante tokens.', 'Token-based authentication.'], projectIds: ['p3'] },
+  { name: 'JWT', group: 'security', level: 'acquired', detail: ['Autenticación mediante tokens.', 'Token-based authentication.'], projectIds: ['p3', 'p2'] },
 ];
 
 export const aiSkills = technologies.filter((item) => item.group === 'ai');

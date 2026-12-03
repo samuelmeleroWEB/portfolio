@@ -60,7 +60,7 @@
       },
       "p2": {
         "title": "Restaurant Manager",
-        "desc": "Management system for tables, orders, and menus for restaurants."
+        "desc": "Full-stack restaurant management app that coordinates service from opening a table to recording payment, with dedicated views for managers, waitstaff, and kitchen staff."
       },
       "p3": {
         "title": "Cineverse",

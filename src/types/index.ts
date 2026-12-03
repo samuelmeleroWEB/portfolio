@@ -5,6 +5,7 @@ export interface Project {
     stack: string[];
     demoUrl?: string;
     githubUrl?: string;
+    frontendUrl?: string;
     number: string;
     image?: string;
     badge?: string;

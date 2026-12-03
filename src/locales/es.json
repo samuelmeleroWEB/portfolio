@@ -60,7 +60,7 @@
       },
       "p2": {
         "title": "Restaurant Manager",
-        "desc": "Sistema de gestión de mesas, pedidos y carta para restaurantes."
+        "desc": "Aplicación full stack para coordinar el servicio de un restaurante desde la apertura de mesa hasta el cobro interno, con vistas para administración, sala y cocina."
       },
       "p3": {
         "title": "Cineverse",

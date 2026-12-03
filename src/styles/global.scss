@@ -217,6 +217,14 @@ kbd { font: inherit; }
   filter: blur(4px);
   transform: scale(1.035);
 }
+.gallery-image[data-fit="contain"] img { object-fit: contain; object-position: center; }
+:is(.gallery-image, .gallery-viewer-stage)[data-fit="contain"] .gallery-placeholder {
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: none;
+  transform: none;
+}
 .gallery-expand {
   position: absolute;
   inset: .5rem .5rem auto auto;
@@ -391,6 +399,7 @@ kbd { font: inherit; }
 .recruiter-skills dd, .recruiter-projects p { color: var(--muted); }
 .recruiter-projects { list-style: none; padding: 0; margin: 0; }
 .recruiter-projects button { border: 0; padding: 0; }
+.recruiter-projects .gallery-actions { margin-top: .5rem; }
 .lab-list { padding-left: 1.25rem; }
 .lab-list li + li { margin-top: 1rem; }
 
@@ -449,6 +458,9 @@ kbd { font: inherit; }
 .gallery-viewer-content { display: grid; flex: 1; grid-template-rows: minmax(0, 1fr) auto; min-height: 0; }
 .gallery-viewer-stage { min-height: 0; touch-action: pan-y pinch-zoom; }
 .gallery-viewer-stage img { width: 100%; height: 100%; object-fit: contain; user-select: none; }
+.gallery-viewer-stage[data-fit="contain"] { position: relative; }
+.gallery-viewer-stage[data-fit="contain"] .gallery-placeholder { position: absolute; inset: 0; pointer-events: none; }
+.gallery-viewer-stage[data-fit="contain"] img { position: relative; }
 .image-viewer .gallery-media-controls { margin-top: .6rem; }
 .dialog-heading { display: flex; align-items: start; justify-content: space-between; gap: 1rem; margin-bottom: 1.15rem; }
 .dialog-heading h2 { font-size: clamp(1.65rem, 5vw, 3rem); letter-spacing: -.05em; line-height: 1.02; overflow-wrap: anywhere; }
